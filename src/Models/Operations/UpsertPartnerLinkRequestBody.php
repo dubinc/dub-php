@@ -39,7 +39,7 @@ class UpsertPartnerLinkRequestBody
     public ?UpsertPartnerLinkLinkProps $linkProps = null;
 
     /**
-     * The ID of the partner to create a link for. Will take precedence over `tenantId` if provided.
+     * The ID of the partner. Will take precedence over `tenantId` if provided.
      *
      * @var ?string $partnerId
      */
