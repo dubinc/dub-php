@@ -56,7 +56,7 @@ class RequestBody2
     public ?string $linkId = null;
 
     /**
-     * The date and time of the lead event. If not provided, defaults to the current date and time.
+     * The date and time of the lead event. If not provided, defaults to the current date and time. Cannot be after today (UTC). A later time today is saved as the current time.
      *
      * @var ?string $date
      */

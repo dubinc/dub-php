@@ -12,7 +12,7 @@ namespace Dub\Models\Components;
 class AnalyticsTriggers
 {
     /**
-     * The type of trigger method: link click or QR scan
+     * The type of trigger method: link click, QR scan, page view, deep link or direct attribution
      *
      * @var \Dub\Models\Components\Trigger $trigger
      */
