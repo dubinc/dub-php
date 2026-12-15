@@ -75,7 +75,7 @@ class RequestBody3
     public StripeInvoicesToImport1|array|null $stripeInvoicesToImport = null;
 
     /**
-     * Only used when `stripeInvoicesToImport` is not provided. The date of the manual sale event. Defaults to the current date and time if not provided.
+     * Only used when `stripeInvoicesToImport` is not provided. The date of the manual sale event. Defaults to the current date and time if not provided. Cannot be after today (UTC). A later time today is saved as the current time.
      *
      * @var ?string $date
      */

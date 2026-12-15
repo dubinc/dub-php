@@ -52,7 +52,7 @@ class ListPartnersRequest
     public ?string $tenantId = null;
 
     /**
-     * A search query to filter partners by ID, name, email, company name, description, social platforms, or referral links. Partial matches are supported.
+     * A search query to filter partners by ID, name, email, company name, description, social platforms, or referral links. Partial matches are supported. Wrap the query in double quotes to match whole words only, so `"john"` does not match `johnny`.
      *
      * @var ?string $search
      */

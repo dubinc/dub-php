@@ -1,6 +1,6 @@
 # Trigger
 
-The type of trigger method: link click or QR scan
+The type of trigger method: link click, QR scan, page view, deep link or direct attribution
 
 
 ## Values
@@ -11,3 +11,4 @@ The type of trigger method: link click or QR scan
 | `Link`     | link       |
 | `Pageview` | pageview   |
 | `Deeplink` | deeplink   |
+| `Direct`   | direct     |

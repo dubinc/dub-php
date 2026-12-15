@@ -36,7 +36,7 @@ class RequestBody1
     public float $amount;
 
     /**
-     * If not provided, the current date will be used.
+     * If not provided, the current date will be used. Cannot be after today (UTC). A later time today is saved as the current time.
      *
      * @var ?string $date
      */
