@@ -9,11 +9,12 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-/** The type of trigger method: link click or QR scan */
+/** The type of trigger method: link click, QR scan, page view, deep link or direct attribution */
 enum Trigger: string
 {
     case Qr = 'qr';
     case Link = 'link';
     case Pageview = 'pageview';
     case Deeplink = 'deeplink';
+    case Direct = 'direct';
 }
