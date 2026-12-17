@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 43187d3e-7c3c-4c11-b5d4-4b2334fb6d96
 management:
-  docChecksum: 0d77de9641b63bf59ec0e2891085edaa
+  docChecksum: 372ea7b3d18c699988e365ba8ef5ba71
   docVersion: 0.0.1
-  speakeasyVersion: 1.814.4
+  speakeasyVersion: 1.814.5
   generationVersion: 2.973.3
-  releaseVersion: 0.16.2
-  configChecksum: e2a98f36bdf98c0d35317ef80c4fa045
+  releaseVersion: 0.16.3
+  configChecksum: 0b8cae6f8e76d5f731462d68e50c0157
   repoURL: https://github.com/dubinc/dub-php.git
   installationURL: https://github.com/dubinc/dub-php.git
   published: true
 persistentEdits:
-  generation_id: d40db9cb-eb3b-4858-a9e0-dbf18238d8d6
-  pristine_commit_hash: 9a7d7934438dcd6ded0b688f55651fb3c7c1e65f
-  pristine_tree_hash: cfefbf09fb0e2b639d3cf9cd0b08b5ebb2a093e2
+  generation_id: 74e2c71d-1678-4dc1-a003-3a8e22e542c8
+  pristine_commit_hash: af44de62bb634a4db15dd11bf63b00739a874c48
+  pristine_tree_hash: 4babb6c049fd2b679cb7b1774e474563de1e34ed
 features:
   php:
     constsAndDefaults: 0.2.2
@@ -4428,8 +4428,8 @@ trackedFiles:
     pristine_git_object: 73e78ad0d9967ebfc19ae95340997bf164a6dd4d
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:505497140ca7e7a53f2da8aa0891242b47312af0
-    pristine_git_object: 03a164805ebce328068a3463d99554818ff96376
+    last_write_checksum: sha1:a9ba6f281f07f9c781ec16f0e8ab5bd5b4b47be8
+    pristine_git_object: f165ddf13dbe6192058f853b589c9b0d1a4781ff
   src/Tags.php:
     id: 946b9974d4d1
     last_write_checksum: sha1:905c35ccca16baf435fedd69558083ffaba18f13
@@ -6526,7 +6526,6 @@ examples:
           application/json: {"error": {"code": "internal_server_error", "message": "The requested resource was not found.", "doc_url": "https://dub.co/docs/api-reference/errors#internal-server-error"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Php SDK Changes:\n* `dub->links->create()`: \n  *  `request->keyLength` **Changed** (Breaking ⚠️)\n* `dub->links->createMany()`: \n  *  `request[]->keyLength` **Changed** (Breaking ⚠️)\n  *  `response.[]->union(LinkErrorSchema)->code->enum(serviceUnavailable)` **Added** (Breaking ⚠️)\n* `dub->links->upsert()`: \n  *  `request->keyLength` **Changed** (Breaking ⚠️)\n* `dub->analytics->retrieve()`:  `response.union(Array<AnalyticsTriggers>)[]->trigger->enum(direct)` **Added** (Breaking ⚠️)\n* `dub->partners->listNetwork()`: **Added**\n* `dub->partners->unban()`: **Added**\n* `dub->partners->reactivate()`: **Added**\n* `dub->partners->updateTags()`: **Added**\n* `dub->partners->updateGroup()`: **Added**\n* `dub->messages->list()`: **Added**\n* `dub->messages->create()`: **Added**\n* `dub->payouts->list()`: \n  *  `request->partnerTagId` **Added**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md
