@@ -45,7 +45,7 @@ class Payouts
     }
 
     /**
-     * List all payouts
+     * List payouts
      *
      * Retrieve a paginated list of payouts for your partner program.
      *

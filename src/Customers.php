@@ -378,7 +378,7 @@ class Customers
     }
 
     /**
-     * List all customers
+     * List customers
      *
      * Retrieve a paginated list of customers for the authenticated workspace.
      *
@@ -575,7 +575,7 @@ class Customers
         }
     }
     /**
-     * List all customers
+     * List customers
      *
      * Retrieve a paginated list of customers for the authenticated workspace.
      *

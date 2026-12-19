@@ -214,19 +214,28 @@ class Track
      *
      * Track a sale for a short link.
      *
-     * @param  ?\Dub\Models\Operations\TrackSaleRequestBody  $request
+     * @param  ?\Dub\Models\Operations\TrackSaleRequestBody  $requestBody
+     * @param  ?string  $idempotencyKey
      * @return \Dub\Models\Operations\TrackSaleResponse
      * @throws \Dub\Models\Errors\SDKException
      */
-    public function sale(?Operations\TrackSaleRequestBody $request = null, ?Options $options = null): Operations\TrackSaleResponse
+    public function sale(?Operations\TrackSaleRequestBody $requestBody = null, ?string $idempotencyKey = null, ?Options $options = null): Operations\TrackSaleResponse
     {
+        $request = new Operations\TrackSaleRequest(
+            idempotencyKey: $idempotencyKey,
+            requestBody: $requestBody,
+        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/track/sale');
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
-        $body = Utils\Utils::serializeRequestBody($request, 'request', 'json');
+        $body = Utils\Utils::serializeRequestBody($request, 'requestBody', 'json');
         if ($body !== null) {
             $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
         }
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;

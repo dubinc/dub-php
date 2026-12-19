@@ -16,4 +16,5 @@ enum ListPayoutsDefaultPayoutMethod: string
     case Stablecoin = 'stablecoin';
     case Paypal = 'paypal';
     case Tremendous = 'tremendous';
+    case Wire = 'wire';
 }

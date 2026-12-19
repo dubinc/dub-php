@@ -1044,7 +1044,7 @@ class Links
     }
 
     /**
-     * List all links
+     * List links
      *
      * Retrieve a paginated list of links for the authenticated workspace.
      *
@@ -1247,7 +1247,7 @@ class Links
         }
     }
     /**
-     * List all links
+     * List links
      *
      * Retrieve a paginated list of links for the authenticated workspace.
      *
@@ -1265,7 +1265,7 @@ class Links
     }
 
     /**
-     * Retrieve links count
+     * Count links
      *
      * Retrieve the number of links for the authenticated workspace.
      *

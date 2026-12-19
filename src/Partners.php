@@ -705,7 +705,7 @@ class Partners
     }
 
     /**
-     * List all partners in the network
+     * List partners in the network
      *
      * List the partners in the Dub partner network for your program. The partner network must be enabled for the program.
      *
@@ -869,7 +869,7 @@ class Partners
     }
 
     /**
-     * List all partners
+     * List partners
      *
      * List all partners for a partner program.
      *
@@ -1362,7 +1362,7 @@ class Partners
     }
 
     /**
-     * Retrieve a partner's links.
+     * List links for a partner
      *
      * Retrieve a partner's links by their partner ID or tenant ID.
      *
