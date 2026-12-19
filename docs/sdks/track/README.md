@@ -89,7 +89,7 @@ $sdk = Dub\Dub::builder()
     )
     ->build();
 
-$request = new Operations\TrackSaleRequestBody(
+$requestBody = new Operations\TrackSaleRequestBody(
     customerExternalId: '<id>',
     amount: 594903,
     eventName: 'Invoice paid',
@@ -97,7 +97,7 @@ $request = new Operations\TrackSaleRequestBody(
 );
 
 $response = $sdk->track->sale(
-    request: $request
+    requestBody: $requestBody
 );
 
 if ($response->object !== null) {
@@ -107,9 +107,10 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `$request`                                                                         | [Operations\TrackSaleRequestBody](../../Models/Operations/TrackSaleRequestBody.md) | :heavy_check_mark:                                                                 | The request object to use for the request.                                         |
+| Parameter                                                                                                                                                                                                                                       | Type                                                                                                                                                                                                                                            | Required                                                                                                                                                                                                                                        | Description                                                                                                                                                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `idempotencyKey`                                                                                                                                                                                                                                | *?string*                                                                                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                                                                                              | A unique key for this sale, up to 128 characters. A repeated key in the same workspace returns the first sale and records no new sale. Ignored when `invoiceId` is set, because the invoice ID is then the idempotency key. Keys do not expire. |
+| `requestBody`                                                                                                                                                                                                                                   | [?Operations\TrackSaleRequestBody](../../Models/Operations/TrackSaleRequestBody.md)                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                                                              | N/A                                                                                                                                                                                                                                             |
 
 ### Response
 

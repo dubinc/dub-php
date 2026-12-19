@@ -45,7 +45,7 @@ class Events
     }
 
     /**
-     * List all events
+     * List events
      *
      * Retrieve a paginated list of events for the authenticated workspace.
      *

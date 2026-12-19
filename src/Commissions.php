@@ -210,7 +210,7 @@ class Commissions
     }
 
     /**
-     * Create commission
+     * Create a commission
      *
      * Create one or more commissions (custom, lead or sale) for a partner. Custom commissions accept a negative `amount` to create a clawback. Commission creation is processed asynchronously – use the GET /commissions endpoint or webhooks to be notified when the commission is created.
      *
@@ -375,7 +375,7 @@ class Commissions
     }
 
     /**
-     * List all commissions
+     * List commissions
      *
      * Retrieve a paginated list of commissions for your partner program.
      *
@@ -579,7 +579,7 @@ class Commissions
         }
     }
     /**
-     * List all commissions
+     * List commissions
      *
      * Retrieve a paginated list of commissions for your partner program.
      *
