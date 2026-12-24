@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Operations;
 
 
-enum ListPayoutsMode: string
+enum ListPayoutsMode: string implements \Dub\Utils\OpenEnum
 {
     case Internal = 'internal';
     case External = 'external';

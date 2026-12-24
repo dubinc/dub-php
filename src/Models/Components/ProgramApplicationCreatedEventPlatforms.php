@@ -13,11 +13,11 @@ class ProgramApplicationCreatedEventPlatforms
 {
     /**
      *
-     * @var \Dub\Models\Components\ProgramApplicationCreatedEventType $type
+     * @var \Dub\Models\Components\ProgramApplicationCreatedEventType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\ProgramApplicationCreatedEventType')]
-    public ProgramApplicationCreatedEventType $type;
+    public ProgramApplicationCreatedEventType|string $type;
 
     /**
      *
@@ -61,7 +61,7 @@ class ProgramApplicationCreatedEventPlatforms
     public ?int $views = null;
 
     /**
-     * @param  \Dub\Models\Components\ProgramApplicationCreatedEventType  $type
+     * @param  \Dub\Models\Components\ProgramApplicationCreatedEventType|string  $type
      * @param  string  $identifier
      * @param  ?string  $verifiedAt
      * @param  ?int  $subscribers
@@ -69,7 +69,7 @@ class ProgramApplicationCreatedEventPlatforms
      * @param  ?int  $views
      * @phpstan-pure
      */
-    public function __construct(ProgramApplicationCreatedEventType $type, string $identifier, ?string $verifiedAt = null, ?int $subscribers = 0, ?int $posts = 0, ?int $views = 0)
+    public function __construct(ProgramApplicationCreatedEventType|string $type, string $identifier, ?string $verifiedAt = null, ?int $subscribers = 0, ?int $posts = 0, ?int $views = 0)
     {
         $this->type = $type;
         $this->identifier = $identifier;

@@ -31,19 +31,19 @@ class LinkErrorSchema
     /**
      * The error code.
      *
-     * @var \Dub\Models\Components\Code $code
+     * @var \Dub\Models\Components\Code|string $code
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('code')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\Code')]
-    public Code $code;
+    public Code|string $code;
 
     /**
      * @param  mixed  $link
      * @param  string  $error
-     * @param  \Dub\Models\Components\Code  $code
+     * @param  \Dub\Models\Components\Code|string  $code
      * @phpstan-pure
      */
-    public function __construct(mixed $link, string $error, Code $code)
+    public function __construct(mixed $link, string $error, Code|string $code)
     {
         $this->link = $link;
         $this->error = $error;

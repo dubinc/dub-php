@@ -1481,3 +1481,13 @@ Based on:
 - [php v0.16.2] .
 ### Releases
 - [Composer v0.16.2] https://packagist.org/packages/dub/dub-php#v0.16.2 - .
+
+## 2026-12-24 08:47:23
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [php v0.17.0] .
+### Releases
+- [Composer v0.17.0] https://packagist.org/packages/dub/dub-php#v0.17.0 - .

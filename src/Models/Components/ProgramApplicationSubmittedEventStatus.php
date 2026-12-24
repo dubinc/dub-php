@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The status of the partner's enrollment in the program. */
-enum ProgramApplicationSubmittedEventStatus: string
+enum ProgramApplicationSubmittedEventStatus: string implements \Dub\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Approved = 'approved';

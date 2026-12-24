@@ -66,6 +66,26 @@ final class UnionHandler implements SubscribingHandlerInterface
         array $type,
         SerializationContext $context
     ): mixed {
+        if (is_array($data) && $this->hasOpenEnum($type, true)) {
+            if ($data === []) {
+                return $context->getNavigator()->accept($data, $this->emptyArrayType($type));
+            }
+            foreach ($this->membersForCollection($type['params'], $data) as $member) {
+                if ($this->matchesCollectionItem($member, $data)) {
+                    return $context->getNavigator()->accept($data, $member);
+                }
+            }
+            throw new RuntimeException('Collection does not match any union member.');
+        }
+        if (is_scalar($data) && $this->hasOpenEnum($type)) {
+            foreach ($type['params'] as $member) {
+                if ($member['name'] === 'mixed' || $this->matchesWireType($data, $member['name'])
+                    || (($member['open'] ?? false) && $member['backingType'] === get_debug_type($data))) {
+                    return $context->getNavigator()->accept($data);
+                }
+            }
+            throw new RuntimeException('Scalar value does not match any union member.');
+        }
         if ($this->isPrimitiveType(gettype($data))) {
             return $this->matchSimpleType($data, $type, $context);
         } else {
@@ -76,7 +96,7 @@ final class UnionHandler implements SubscribingHandlerInterface
                     return $this->matchAssociativeArrayType($data, $type, $context);
                 }
             } elseif (is_array($data)) {
-                $resolvedType = ['name' => 'array', 'params' => []];
+                $resolvedType = $this->emptyArrayType($type);
             } elseif ($this->paramsLookLikeUnionDiscriminator($type)) {
                 $resolvedType = ['name' => get_class($data), 'params' => []];
             } else {
@@ -134,48 +154,7 @@ final class UnionHandler implements SubscribingHandlerInterface
             return $context->getNavigator()->accept($data, $finalType);
         }
 
-        $exceptions = '';
-        foreach ($this->reorderTypes($type)['params'] as $possibleType) {
-
-            $typeToTry = $possibleType['name'];
-            if ($typeToTry === 'array') {
-                $typeToTry = $this->resolveArrayTypes($possibleType);
-            }
-            if ($typeToTry === 'enum') {
-                $typeToTry = $possibleType['params'][0]['name'];
-            }
-            if ($typeToTry == 'NULL') {
-                if ($data == null) {
-                    return null;
-                } else {
-                    continue;
-                }
-            }
-            $serializer = JSON::createSerializer();
-            try {
-                if ($this->isPrimitiveType($possibleType['name']) && (is_array($data) || ! $this->testPrimitive($data, $possibleType['name']))) {
-                    continue;
-                }
-
-                $json_encoded_data = json_encode($data);
-                if ($json_encoded_data === false) {
-                    throw new RuntimeException('Failed to encode data to JSON: '.json_last_error_msg());
-                }
-                $accept = $serializer->deserialize($json_encoded_data, $typeToTry, 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
-
-                return $accept;
-            } catch (\Error $e) {
-                $exceptions .= $e.'\n';
-
-                continue;
-            } catch (\Exception $e) {
-                $exceptions .= $e.'\n';
-
-                continue;
-            }
-        }
-        $unionName = implode('|', $type['params']);
-        throw new RuntimeException("Could not deserialize into union $unionName. \n".$exceptions);
+        return $this->deserializeOpenEnumUnion($data, $type, $context);
     }
 
     /**
@@ -192,13 +171,37 @@ final class UnionHandler implements SubscribingHandlerInterface
     }
 
     /**
+     * @param  array<string, mixed>  $type
+     * @return array<string, mixed>
+     */
+    private function emptyArrayType(array $type): array
+    {
+        $mapMember = null;
+        foreach ($type['params'] as $member) {
+            // The type parser leaves a parenthesized alternative unresolved, e.g. "(string[]|null)".
+            if (is_array($member) && str_starts_with((string) ($member['name'] ?? ''), '(')) {
+                return ['name' => 'array', 'params' => []];
+            }
+            if (! is_array($member) || ($member['name'] ?? null) !== 'array') {
+                continue;
+            }
+            if (count($member['params']) !== 2 || $member['params'][0]['name'] !== 'string') {
+                return ['name' => 'array', 'params' => []];
+            }
+            $mapMember ??= $member;
+        }
+
+        return $mapMember ?? ['name' => 'array', 'params' => []];
+    }
+
+    /**
      * @param  mixed  $data
      * @param  array<string, mixed>  $type
      * @param  Context  $context
      */
     private function matchSimpleType(mixed $data, array $type, Context $context): mixed
     {
-        foreach ($type['params'] as $possibleType) {
+        foreach ([...$this->exactPrimitiveMembers($data, $type['params']), ...$type['params']] as $possibleType) {
             if ($this->isPrimitiveType($possibleType['name']) && ! $this->testPrimitive($data, $possibleType['name'])) {
                 continue;
             }
@@ -248,7 +251,7 @@ final class UnionHandler implements SubscribingHandlerInterface
 
         $resolvedType = [
             'name' => 'array',
-            'params' => ['name' => $dataType, 'params' => []],
+            'params' => [],
         ];
 
         return $context->getNavigator()->accept($data, $resolvedType);
@@ -331,35 +334,36 @@ final class UnionHandler implements SubscribingHandlerInterface
     }
 
     /**
+     * @param  mixed  $data
+     * @param  array<array-key, mixed>  $members
+     * @return array<array-key, mixed>
+     */
+    private function exactPrimitiveMembers(mixed $data, array $members): array
+    {
+        return array_filter($members, static fn (mixed $member): bool => is_array($member) && match ($member['name'] ?? null) {
+            'int', 'integer' => is_int($data),
+            'float', 'double' => is_float($data),
+            'bool', 'boolean' => is_bool($data),
+            'string' => is_string($data),
+            default => false,
+        });
+    }
+
+    /**
      * @param  array<string, mixed>  $type
      * @return array<string, mixed>
      */
     private function reorderTypes(array $type): array
     {
         if ($type['params']) {
-            uasort($type['params'], static function ($a, $b) {
+            uasort($type['params'], function ($a, $b) {
                 if (\class_exists($a['name']) && \class_exists($b['name'])) {
                     /** always try BigInteger before trying BigDecimal */
                     if ($a['name'] == '\Brick\Math\BigInteger' && $b['name'] == '\Brick\Math\BigDecimal') {
                         return -1;
                     }
-                    $aClass = new \ReflectionClass($a['name']);
-                    $bClass = new \ReflectionClass($b['name']);
-                    $aRequiredPropertyCount = 0;
-                    $bRequiredPropertyCount = 0;
-                    foreach ($aClass->getProperties() as $property) {
-                        if (! $property->getType()->allowsNull()) {
-                            $aRequiredPropertyCount++;
-                        }
-                    }
 
-                    foreach ($bClass->getProperties() as $property) {
-                        if (! $property->getType()->allowsNull()) {
-                            $bRequiredPropertyCount++;
-                        }
-                    }
-
-                    return $bRequiredPropertyCount <=> $aRequiredPropertyCount;
+                    return $this->requiredPropertyCount($b['name']) <=> $this->requiredPropertyCount($a['name']);
                 }
 
                 if (\class_exists($a['name'])) {
@@ -380,26 +384,254 @@ final class UnionHandler implements SubscribingHandlerInterface
     }
 
 
-    /**
-     * @param  array<string, mixed>  $possibleType
-     * @return string
-     */
-    private function resolveArrayTypes(array $possibleType): string
+    /** @param array<string, mixed> $type */
+    private function deserializeOpenEnumUnion(mixed $data, array $type, DeserializationContext $context): mixed
     {
-        $typeNames = [];
-        foreach ($possibleType['params'] as $param) {
-
-            if ($param['name'] === 'union') {
-                $innerTypes = array_map(fn ($t) => $t['name'], $param['params']);
-                $typeNames[] = $typeToTry = implode('|', $innerTypes);
-            } elseif ($param['name'] === 'enum') {
-                $typeNames[] = $param['params'][0]['name'];
-            } else {
-                $typeNames[] = $param['name'];
+        $hasOpenEnum = $this->hasOpenEnum($type);
+        $acceptsUnknown = false;
+        if ($hasOpenEnum && (is_string($data) || is_int($data))) {
+            foreach ($type['params'] as $member) {
+                if (($member['backingType'] ?? null) !== get_debug_type($data)) {
+                    continue;
+                }
+                $enum = $member['params'][0]['name'];
+                $known = $enum::tryFrom($data);
+                if ($known !== null) {
+                    return $known;
+                }
+                $acceptsUnknown = $acceptsUnknown || $member['open'];
             }
         }
-        $typeToTry = 'array<'.implode(', ', $typeNames).'>';
 
-        return $typeToTry;
+        $bestMatch = null;
+        $fewestUnknown = PHP_INT_MAX;
+        $bestSize = -1;
+        $exceptions = '';
+        $fieldCount = is_array($data) ? count($data) : 0;
+        $checkCollectionItems = is_array($data) && $this->hasOpenEnum($type, true);
+        if ($checkCollectionItems) {
+            $type['params'] = $this->membersForCollection($type['params'], $data);
+        }
+        $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+        $serializer = JSON::createSerializer();
+        foreach ([...$this->exactPrimitiveMembers($data, $type['params']), ...$this->reorderTypes($type)['params']] as $possibleType) {
+
+            $typeToTry = $possibleType['name'];
+            if ($typeToTry === 'array') {
+                $typeToTry = $this->typeName($possibleType);
+            }
+            if ($typeToTry === 'enum') {
+                $typeToTry = $possibleType['params'][0]['name'];
+            }
+            if ($typeToTry == 'NULL') {
+                if ($data === null) {
+                    return null;
+                } else {
+                    continue;
+                }
+            }
+            if ($hasOpenEnum && $possibleType['name'] === 'enum') {
+                continue;
+            }
+            if ($checkCollectionItems && $possibleType['name'] === 'array' && ! $this->primitiveItemsMatchWireType($possibleType, $data)) {
+                continue;
+            }
+            if ($acceptsUnknown && ($possibleType['name'] === 'array' || $this->isPrimitiveType($typeToTry))) {
+                continue;
+            }
+            if ($acceptsUnknown && ltrim($typeToTry, '\\') === \DateTime::class && ! $this->isWireDateTime($data)) {
+                continue;
+            }
+            if ($hasOpenEnum && $this->isPrimitiveType($typeToTry) && ! $this->matchesWireType($data, $typeToTry)) {
+                continue;
+            }
+            try {
+                if ($this->isPrimitiveType($possibleType['name']) && (is_array($data) || ! $this->testPrimitive($data, $possibleType['name']))) {
+                    continue;
+                }
+
+                $trial = new UnionMatchContext();
+                $trial->setRequireAllRequiredProperties(true);
+                $accept = $serializer->deserialize($json, $typeToTry, 'json', $trial);
+                $size = is_array($data) && is_object($accept)
+                    ? $this->matchedPropertyCount($accept, $data, $trial)
+                    : $fieldCount;
+                if ($trial->unknownEnums === 0 && $size === $fieldCount) {
+                    return $accept;
+                }
+                if ($size > $bestSize || ($size === $bestSize && $trial->unknownEnums < $fewestUnknown)) {
+                    $bestMatch = $accept;
+                    $bestSize = $size;
+                    $fewestUnknown = $trial->unknownEnums;
+                }
+            } catch (\Error $e) {
+                $exceptions .= $e.'\n';
+
+                continue;
+            } catch (\Exception $e) {
+                $exceptions .= $e.'\n';
+
+                continue;
+            }
+        }
+        if ($acceptsUnknown) {
+            return UnionMatchContext::unrecognized($data, $context);
+        }
+        if ($fewestUnknown !== PHP_INT_MAX) {
+            if ($context instanceof UnionMatchContext) {
+                $context->unknownEnums += $fewestUnknown;
+            }
+
+            return $bestMatch;
+        }
+        $unionName = implode('|', array_column($type['params'], 'name'));
+        throw new RuntimeException("Could not deserialize into union $unionName. \n".$exceptions);
     }
+
+    /** @param array<string, mixed> $type */
+    private function hasOpenEnum(array $type, bool $includeCollections = false): bool
+    {
+        foreach ($type['params'] as $member) {
+            if ($member['open'] ?? false) {
+                return true;
+            }
+            if ($includeCollections && in_array($member['name'] ?? null, ['array', 'union'], true) && $this->hasOpenEnum($member, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function matchesWireType(mixed $data, string $type): bool
+    {
+        return match ($type) {
+            'int', 'integer' => is_int($data),
+            'float', 'double' => is_float($data) || is_int($data),
+            'bool', 'boolean' => is_bool($data),
+            'string' => is_string($data),
+            default => false,
+        };
+    }
+
+    private function isWireDateTime(mixed $value): bool
+    {
+        return is_string($value)
+            && preg_match('/^(\d{4})-(\d{2})-(\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:(?:[0-5]\d|60)(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/iD', $value, $date) === 1
+            && checkdate((int) $date[2], (int) $date[3], (int) $date[1]);
+    }
+
+    /** @param array<array-key, mixed> $data */
+    private function matchedPropertyCount(object $value, array $data, DeserializationContext $context): int
+    {
+        $metadata = $context->getMetadataFactory()->getMetadataForClass($value::class);
+        $count = 0;
+        if ($metadata instanceof \Speakeasy\Serializer\Metadata\ClassMetadata) {
+            foreach ($metadata->propertyMetadata as $property) {
+                if (array_key_exists($property->serializedName, $data)) {
+                    $count++;
+                }
+            }
+        }
+
+        return $count;
+    }
+
+    /** @param array<string, mixed> $type */
+    private function isListMember(array $type): bool
+    {
+        return $type['name'] === 'array'
+            && (! isset($type['params'][1]) || in_array($type['params'][0]['name'], ['integer', 'int'], true));
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $members
+     * @param  array<array-key, mixed>  $data
+     * @return array<int, array<string, mixed>>
+     */
+    private function membersForCollection(array $members, array $data): array
+    {
+        $useList = array_is_list($data) && array_filter($members, $this->isListMember(...));
+
+        return array_filter($members, fn (array $member): bool => $member['name'] !== 'array' || $this->isListMember($member) === $useList);
+    }
+
+    /**
+     * @param  array<string, mixed>  $type
+     * @param  array<array-key, mixed>  $data
+     */
+    private function primitiveItemsMatchWireType(array $type, array $data): bool
+    {
+        $item = $type['params'][1]['name'] ?? $type['params'][0]['name'] ?? null;
+        if (! is_string($item) || ! $this->isPrimitiveType($item)) {
+            return true;
+        }
+        foreach ($data as $entry) {
+            if (! $this->matchesWireType($entry, $item)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /** @param array<string, mixed> $type */
+    private function matchesCollectionItem(array $type, mixed $value): bool
+    {
+        if ($type['name'] === 'union') {
+            foreach ($type['params'] as $member) {
+                if ($this->matchesCollectionItem($member, $value)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        if ($type['name'] === 'enum') {
+            return $value instanceof $type['params'][0]['name']
+                || (($type['open'] ?? false) && $type['backingType'] === get_debug_type($value));
+        }
+        if ($type['name'] === 'array') {
+            if (! is_array($value) || ($this->isListMember($type) && ! array_is_list($value))) {
+                return false;
+            }
+            $item = $type['params'][1] ?? $type['params'][0] ?? null;
+            foreach ($value as $entry) {
+                if ($item !== null && ! $this->matchesCollectionItem($item, $entry)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        return $type['name'] === 'mixed' || ($type['name'] === 'NULL' && $value === null)
+            || $this->matchesWireType($value, $type['name'])
+            || (is_object($value) && is_a($value, $type['name']));
+    }
+
+    /** @param class-string $class */
+    private function requiredPropertyCount(string $class): int
+    {
+        $count = 0;
+        foreach ((new \ReflectionClass($class))->getProperties() as $property) {
+            if ($property->getType()?->allowsNull() === false) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
+    /** @param array<string, mixed> $type */
+    private function typeName(array $type): string
+    {
+        return match ($type['name']) {
+            'enum' => $type['params'][0]['name'],
+            'union' => implode('|', array_map($this->typeName(...), $type['params'])),
+            'array' => 'array<'.implode(', ', array_map($this->typeName(...), $type['params'])).'>',
+            default => $type['name'],
+        };
+    }
+
 }

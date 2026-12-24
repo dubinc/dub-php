@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The 2-letter ISO 3166-1 code representing the continent associated with the location of the user. */
-enum Continent: string
+enum Continent: string implements \Dub\Utils\OpenEnum
 {
     case Af = 'AF';
     case An = 'AN';

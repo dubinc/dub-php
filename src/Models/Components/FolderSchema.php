@@ -29,11 +29,11 @@ class FolderSchema
 
     /**
      *
-     * @var \Dub\Models\Components\Type $type
+     * @var \Dub\Models\Components\Type|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\Type')]
-    public Type $type;
+    public Type|string $type;
 
     /**
      * The date the folder was created.
@@ -62,24 +62,24 @@ class FolderSchema
     /**
      * The workspace-level access level settings for the folder. Default is `write` which allows full access to the folder for all team members. The other options are `read` (view-only access) and `null` (no access) and are only available on Business plans and above.
      *
-     * @var ?\Dub\Models\Components\AccessLevel $accessLevel
+     * @var \Dub\Models\Components\AccessLevel|string|null $accessLevel
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('accessLevel')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\AccessLevel|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?AccessLevel $accessLevel = null;
+    public AccessLevel|string|null $accessLevel = null;
 
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Components\Type  $type
+     * @param  \Dub\Models\Components\Type|string  $type
      * @param  string  $createdAt
      * @param  string  $updatedAt
      * @param  ?string  $description
-     * @param  ?\Dub\Models\Components\AccessLevel  $accessLevel
+     * @param  \Dub\Models\Components\AccessLevel|string|null  $accessLevel
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, Type $type, string $createdAt, string $updatedAt, ?string $description = null, ?AccessLevel $accessLevel = AccessLevel::Write)
+    public function __construct(string $id, string $name, Type|string $type, string $createdAt, string $updatedAt, ?string $description = null, AccessLevel|string|null $accessLevel = AccessLevel::Write)
     {
         $this->id = $id;
         $this->name = $name;

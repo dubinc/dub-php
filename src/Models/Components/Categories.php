@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-enum Categories: string
+enum Categories: string implements \Dub\Utils\OpenEnum
 {
     case Ai = 'AI';
     case Development = 'Development';

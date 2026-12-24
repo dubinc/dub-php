@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-enum SalesChannels: string
+enum SalesChannels: string implements \Dub\Utils\OpenEnum
 {
     case Blogs = 'Blogs';
     case Coupons = 'Coupons';

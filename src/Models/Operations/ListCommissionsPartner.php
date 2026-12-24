@@ -30,11 +30,11 @@ class ListCommissionsPartner
     /**
      * The partner's network status on Dub.
      *
-     * @var \Dub\Models\Operations\ListCommissionsNetworkStatus $networkStatus
+     * @var \Dub\Models\Operations\ListCommissionsNetworkStatus|string $networkStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('networkStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListCommissionsNetworkStatus')]
-    public ListCommissionsNetworkStatus $networkStatus;
+    public ListCommissionsNetworkStatus|string $networkStatus;
 
     /**
      * The partner's email address. Should be a unique value across Dub.
@@ -80,7 +80,7 @@ class ListCommissionsPartner
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Operations\ListCommissionsNetworkStatus  $networkStatus
+     * @param  \Dub\Models\Operations\ListCommissionsNetworkStatus|string  $networkStatus
      * @param  ?string  $email
      * @param  ?string  $image
      * @param  ?string  $payoutsEnabledAt
@@ -88,7 +88,7 @@ class ListCommissionsPartner
      * @param  ?string  $groupId
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, ListCommissionsNetworkStatus $networkStatus, ?string $email = null, ?string $image = null, ?string $payoutsEnabledAt = null, ?string $country = null, ?string $groupId = null)
+    public function __construct(string $id, string $name, ListCommissionsNetworkStatus|string $networkStatus, ?string $email = null, ?string $image = null, ?string $payoutsEnabledAt = null, ?string $country = null, ?string $groupId = null)
     {
         $this->id = $id;
         $this->name = $name;

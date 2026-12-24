@@ -10,7 +10,7 @@ namespace Dub\Models\Operations;
 
 
 /** Preset reason when the application was rejected. */
-enum ListPartnersRejectionReason: string
+enum ListPartnersRejectionReason: string implements \Dub\Utils\OpenEnum
 {
     case NeedsMoreDetail = 'needsMoreDetail';
     case DoesNotMeetRequirements = 'doesNotMeetRequirements';

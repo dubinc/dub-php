@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The error code. */
-enum Code: string
+enum Code: string implements \Dub\Utils\OpenEnum
 {
     case BadRequest = 'bad_request';
     case Unauthorized = 'unauthorized';

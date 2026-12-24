@@ -10,7 +10,7 @@ namespace Dub\Models\Operations;
 
 
 /** The type of commission. Can be `click`, `lead`, `sale`, `referral`, or `custom`. */
-enum UpdateCommissionType: string
+enum UpdateCommissionType: string implements \Dub\Utils\OpenEnum
 {
     case Click = 'click';
     case Lead = 'lead';

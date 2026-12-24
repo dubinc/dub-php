@@ -185,24 +185,24 @@ foreach ($responses as $response) {
 
 ### [Analytics](docs/sdks/analytics/README.md)
 
-* [retrieve](docs/sdks/analytics/README.md#retrieve) - Retrieve analytics for a link, a domain, or the authenticated workspace.
+* [retrieve](docs/sdks/analytics/README.md#retrieve) - Retrieve analytics
 
 ### [Bounties](docs/sdks/bounties/README.md)
 
-* [listSubmissions](docs/sdks/bounties/README.md#listsubmissions) - List bounty submissions
+* [listSubmissions](docs/sdks/bounties/README.md#listsubmissions) - List submissions for a bounty
 * [approveSubmission](docs/sdks/bounties/README.md#approvesubmission) - Approve a bounty submission
 * [rejectSubmission](docs/sdks/bounties/README.md#rejectsubmission) - Reject a bounty submission
 
 ### [Commissions](docs/sdks/commissions/README.md)
 
-* [list](docs/sdks/commissions/README.md#list) - List all commissions
-* [create](docs/sdks/commissions/README.md#create) - Create commission
+* [list](docs/sdks/commissions/README.md#list) - List commissions
+* [create](docs/sdks/commissions/README.md#create) - Create a commission
 * [update](docs/sdks/commissions/README.md#update) - Update a commission
 * [updateMany](docs/sdks/commissions/README.md#updatemany) - Bulk update commissions
 
 ### [Customers](docs/sdks/customers/README.md)
 
-* [list](docs/sdks/customers/README.md#list) - List all customers
+* [list](docs/sdks/customers/README.md#list) - List customers
 * [get](docs/sdks/customers/README.md#get) - Retrieve a customer
 * [delete](docs/sdks/customers/README.md#delete) - Delete a customer
 * [update](docs/sdks/customers/README.md#update) - Update a customer
@@ -215,7 +215,7 @@ foreach ($responses as $response) {
 
 ### [Domains](docs/sdks/domains/README.md)
 
-* [list](docs/sdks/domains/README.md#list) - List all domains
+* [list](docs/sdks/domains/README.md#list) - List domains
 * [create](docs/sdks/domains/README.md#create) - Create a domain
 * [delete](docs/sdks/domains/README.md#delete) - Delete a domain
 * [update](docs/sdks/domains/README.md#update) - Update a domain
@@ -228,20 +228,20 @@ foreach ($responses as $response) {
 
 ### [Events](docs/sdks/events/README.md)
 
-* [list](docs/sdks/events/README.md#list) - List all events
+* [list](docs/sdks/events/README.md#list) - List events
 
 ### [Folders](docs/sdks/folders/README.md)
 
-* [list](docs/sdks/folders/README.md#list) - List all folders
+* [list](docs/sdks/folders/README.md#list) - List folders
 * [create](docs/sdks/folders/README.md#create) - Create a folder
 * [delete](docs/sdks/folders/README.md#delete) - Delete a folder
 * [update](docs/sdks/folders/README.md#update) - Update a folder
 
 ### [Links](docs/sdks/links/README.md)
 
-* [list](docs/sdks/links/README.md#list) - List all links
+* [list](docs/sdks/links/README.md#list) - List links
 * [create](docs/sdks/links/README.md#create) - Create a link
-* [count](docs/sdks/links/README.md#count) - Retrieve links count
+* [count](docs/sdks/links/README.md#count) - Count links
 * [get](docs/sdks/links/README.md#get) - Retrieve a link
 * [delete](docs/sdks/links/README.md#delete) - Delete a link
 * [update](docs/sdks/links/README.md#update) - Update a link
@@ -252,17 +252,17 @@ foreach ($responses as $response) {
 
 ### [Messages](docs/sdks/messages/README.md)
 
-* [list](docs/sdks/messages/README.md#list) - List all messages
+* [list](docs/sdks/messages/README.md#list) - List messages
 * [create](docs/sdks/messages/README.md#create) - Send a message to a partner
 
 ### [Partners](docs/sdks/partners/README.md)
 
-* [list](docs/sdks/partners/README.md#list) - List all partners
+* [list](docs/sdks/partners/README.md#list) - List partners
 * [create](docs/sdks/partners/README.md#create) - Create or update a partner
-* [retrieveLinks](docs/sdks/partners/README.md#retrievelinks) - Retrieve a partner's links.
+* [retrieveLinks](docs/sdks/partners/README.md#retrievelinks) - List links for a partner
 * [createLink](docs/sdks/partners/README.md#createlink) - Create a link for a partner
 * [upsertLink](docs/sdks/partners/README.md#upsertlink) - Upsert a link for a partner
-* [listNetwork](docs/sdks/partners/README.md#listnetwork) - List all partners in the network
+* [listNetwork](docs/sdks/partners/README.md#listnetwork) - List partners in the network
 * [analytics](docs/sdks/partners/README.md#analytics) - Retrieve analytics for a partner
 * [ban](docs/sdks/partners/README.md#ban) - Ban a partner
 * [unban](docs/sdks/partners/README.md#unban) - Unban a partner
@@ -273,21 +273,17 @@ foreach ($responses as $response) {
 
 ### [Payouts](docs/sdks/payouts/README.md)
 
-* [list](docs/sdks/payouts/README.md#list) - List all payouts
+* [list](docs/sdks/payouts/README.md#list) - List payouts
 
 ### [ProgramApplications](docs/sdks/programapplications/README.md)
 
-* [list](docs/sdks/programapplications/README.md#list) - List all program applications
-* [approve](docs/sdks/programapplications/README.md#approve) - Approve a partner application
-* [reject](docs/sdks/programapplications/README.md#reject) - Reject a partner application
-
-### [QRCodes](docs/sdks/qrcodes/README.md)
-
-* [get](docs/sdks/qrcodes/README.md#get) - Retrieve a QR code
+* [list](docs/sdks/programapplications/README.md#list) - List program applications
+* [approve](docs/sdks/programapplications/README.md#approve) - Approve a program application
+* [reject](docs/sdks/programapplications/README.md#reject) - Reject a program application
 
 ### [Tags](docs/sdks/tags/README.md)
 
-* [list](docs/sdks/tags/README.md#list) - List all tags
+* [list](docs/sdks/tags/README.md#list) - List tags
 * [create](docs/sdks/tags/README.md#create) - Create a tag
 * [delete](docs/sdks/tags/README.md#delete) - Delete a tag
 * [update](docs/sdks/tags/README.md#update) - Update a tag

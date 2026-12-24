@@ -31,12 +31,12 @@ class ResponseBodySale
     /**
      * The payment processor via which the sale was made.
      *
-     * @var ?\Dub\Models\Operations\ResponseBodyPaymentProcessor $paymentProcessor
+     * @var \Dub\Models\Operations\ResponseBodyPaymentProcessor|string|null $paymentProcessor
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('paymentProcessor')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ResponseBodyPaymentProcessor|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?ResponseBodyPaymentProcessor $paymentProcessor = null;
+    public ResponseBodyPaymentProcessor|string|null $paymentProcessor = null;
 
     /**
      * The invoice ID of the sale. Can be used as a idempotency key – only one sale event can be recorded for a given invoice ID.
@@ -50,11 +50,11 @@ class ResponseBodySale
     /**
      * @param  int  $amount
      * @param  mixed  $currency
-     * @param  ?\Dub\Models\Operations\ResponseBodyPaymentProcessor  $paymentProcessor
+     * @param  \Dub\Models\Operations\ResponseBodyPaymentProcessor|string|null  $paymentProcessor
      * @param  ?string  $invoiceId
      * @phpstan-pure
      */
-    public function __construct(int $amount, mixed $currency, ?ResponseBodyPaymentProcessor $paymentProcessor = ResponseBodyPaymentProcessor::Custom, ?string $invoiceId = null)
+    public function __construct(int $amount, mixed $currency, ResponseBodyPaymentProcessor|string|null $paymentProcessor = ResponseBodyPaymentProcessor::Custom, ?string $invoiceId = null)
     {
         $this->amount = $amount;
         $this->currency = $currency;

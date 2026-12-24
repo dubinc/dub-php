@@ -22,11 +22,11 @@ class ListCommissionsResponseBody
     /**
      * The type of commission. Can be `click`, `lead`, `sale`, `referral`, or `custom`.
      *
-     * @var \Dub\Models\Operations\ListCommissionsType $type
+     * @var \Dub\Models\Operations\ListCommissionsType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListCommissionsType')]
-    public ListCommissionsType $type;
+    public ListCommissionsType|string $type;
 
     /**
      * The associated event amount in cents. For sale commissions, this is the sale amount.
@@ -55,11 +55,11 @@ class ListCommissionsResponseBody
     /**
      * The current status of the commission.
      *
-     * @var \Dub\Models\Operations\ListCommissionsStatus $status
+     * @var \Dub\Models\Operations\ListCommissionsStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListCommissionsStatus')]
-    public ListCommissionsStatus $status;
+    public ListCommissionsStatus|string $status;
 
     /**
      * The event quantity. Used for click and lead commissions; typically `1` for sale and custom commissions.
@@ -146,11 +146,11 @@ class ListCommissionsResponseBody
 
     /**
      * @param  string  $id
-     * @param  \Dub\Models\Operations\ListCommissionsType  $type
+     * @param  \Dub\Models\Operations\ListCommissionsType|string  $type
      * @param  float  $amount
      * @param  float  $earnings
      * @param  string  $currency
-     * @param  \Dub\Models\Operations\ListCommissionsStatus  $status
+     * @param  \Dub\Models\Operations\ListCommissionsStatus|string  $status
      * @param  float  $quantity
      * @param  string  $createdAt
      * @param  string  $updatedAt
@@ -163,7 +163,7 @@ class ListCommissionsResponseBody
      * @param  ?\Dub\Models\Operations\ListCommissionsCustomer  $customer
      * @phpstan-pure
      */
-    public function __construct(string $id, ListCommissionsType $type, float $amount, float $earnings, string $currency, ListCommissionsStatus $status, float $quantity, string $createdAt, string $updatedAt, ListCommissionsPartner $partner, ?string $invoiceId = null, ?string $description = null, ?array $metadata = null, ?string $paidAt = null, ?string $userId = null, ?ListCommissionsCustomer $customer = null)
+    public function __construct(string $id, ListCommissionsType|string $type, float $amount, float $earnings, string $currency, ListCommissionsStatus|string $status, float $quantity, string $createdAt, string $updatedAt, ListCommissionsPartner $partner, ?string $invoiceId = null, ?string $description = null, ?array $metadata = null, ?string $paidAt = null, ?string $userId = null, ?ListCommissionsCustomer $customer = null)
     {
         $this->id = $id;
         $this->type = $type;

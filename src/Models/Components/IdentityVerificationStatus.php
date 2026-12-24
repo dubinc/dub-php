@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The partner's identity verification status. Null means not yet initiated. */
-enum IdentityVerificationStatus: string
+enum IdentityVerificationStatus: string implements \Dub\Utils\OpenEnum
 {
     case Started = 'started';
     case Submitted = 'submitted';

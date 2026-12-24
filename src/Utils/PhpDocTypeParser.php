@@ -71,19 +71,15 @@ class PhpDocTypeParser implements ParserInterface
             ];
         } elseif (\is_a($type, \phpDocumentor\Reflection\Types\Object_::class)) {
             $className = $type->__toString();
-            if (class_exists($className)) {
-                $objectClass = new \ReflectionClass($className);
-                if ($objectClass->isEnum()) {
-                    return [
-                        'name' => 'enum',
-                        'params' => [
-                            [
-                                'name' => $objectClass->getName(),
-                                'params' => [],
-                            ],
-                        ],
-                    ];
-                }
+            if (enum_exists($className)) {
+                $enum = new \ReflectionEnum($className);
+
+                return [
+                    'name' => 'enum',
+                    'params' => [['name' => $enum->getName(), 'params' => []]],
+                    'backingType' => $enum->getBackingType()?->getName(),
+                    'open' => $enum->implementsInterface(OpenEnum::class),
+                ];
             }
         } elseif (\is_a($type, \phpDocumentor\Reflection\Types\Null_::class)) {
             return [

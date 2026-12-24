@@ -45,7 +45,7 @@ class ProgramApplications
     }
 
     /**
-     * Approve a partner application
+     * Approve a program application
      *
      * Approve a pending partner application to your program. The partner will be enrolled in the specified group and notified of the approval.
      *
@@ -211,7 +211,7 @@ class ProgramApplications
     }
 
     /**
-     * List all program applications
+     * List program applications
      *
      * Retrieve a paginated list of applications for your partner program. Filter by `status` to list pending, approved, or rejected applications.
      *
@@ -375,7 +375,7 @@ class ProgramApplications
     }
 
     /**
-     * Reject a partner application
+     * Reject a program application
      *
      * Reject a pending partner application to your program. The partner will be notified via email that their application was not approved.
      *

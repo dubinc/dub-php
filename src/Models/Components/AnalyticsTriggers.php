@@ -14,11 +14,11 @@ class AnalyticsTriggers
     /**
      * The type of trigger method: link click, QR scan, page view, deep link or direct attribution
      *
-     * @var \Dub\Models\Components\Trigger $trigger
+     * @var \Dub\Models\Components\Trigger|string $trigger
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('trigger')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\Trigger')]
-    public Trigger $trigger;
+    public Trigger|string $trigger;
 
     /**
      * The number of clicks from this trigger method
@@ -57,14 +57,14 @@ class AnalyticsTriggers
     public ?float $saleAmount = null;
 
     /**
-     * @param  \Dub\Models\Components\Trigger  $trigger
+     * @param  \Dub\Models\Components\Trigger|string  $trigger
      * @param  ?float  $clicks
      * @param  ?float  $leads
      * @param  ?float  $sales
      * @param  ?float  $saleAmount
      * @phpstan-pure
      */
-    public function __construct(Trigger $trigger, ?float $clicks = 0, ?float $leads = 0, ?float $sales = 0, ?float $saleAmount = 0)
+    public function __construct(Trigger|string $trigger, ?float $clicks = 0, ?float $leads = 0, ?float $sales = 0, ?float $saleAmount = 0)
     {
         $this->trigger = $trigger;
         $this->clicks = $clicks;

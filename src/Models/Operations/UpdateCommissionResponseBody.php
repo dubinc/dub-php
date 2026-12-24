@@ -23,11 +23,11 @@ class UpdateCommissionResponseBody
     /**
      * The type of commission. Can be `click`, `lead`, `sale`, `referral`, or `custom`.
      *
-     * @var \Dub\Models\Operations\UpdateCommissionType $type
+     * @var \Dub\Models\Operations\UpdateCommissionType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\UpdateCommissionType')]
-    public UpdateCommissionType $type;
+    public UpdateCommissionType|string $type;
 
     /**
      * The associated event amount in cents. For sale commissions, this is the sale amount.
@@ -56,11 +56,11 @@ class UpdateCommissionResponseBody
     /**
      * The current status of the commission.
      *
-     * @var \Dub\Models\Operations\UpdateCommissionStatus $status
+     * @var \Dub\Models\Operations\UpdateCommissionStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\UpdateCommissionStatus')]
-    public UpdateCommissionStatus $status;
+    public UpdateCommissionStatus|string $status;
 
     /**
      * The event quantity. Used for click and lead commissions; typically `1` for sale and custom commissions.
@@ -147,11 +147,11 @@ class UpdateCommissionResponseBody
 
     /**
      * @param  string  $id
-     * @param  \Dub\Models\Operations\UpdateCommissionType  $type
+     * @param  \Dub\Models\Operations\UpdateCommissionType|string  $type
      * @param  float  $amount
      * @param  float  $earnings
      * @param  string  $currency
-     * @param  \Dub\Models\Operations\UpdateCommissionStatus  $status
+     * @param  \Dub\Models\Operations\UpdateCommissionStatus|string  $status
      * @param  float  $quantity
      * @param  string  $createdAt
      * @param  string  $updatedAt
@@ -164,7 +164,7 @@ class UpdateCommissionResponseBody
      * @param  ?\Dub\Models\Operations\UpdateCommissionCustomer  $customer
      * @phpstan-pure
      */
-    public function __construct(string $id, UpdateCommissionType $type, float $amount, float $earnings, string $currency, UpdateCommissionStatus $status, float $quantity, string $createdAt, string $updatedAt, UpdateCommissionPartner $partner, ?string $invoiceId = null, ?string $description = null, ?array $metadata = null, ?string $paidAt = null, ?string $userId = null, ?UpdateCommissionCustomer $customer = null)
+    public function __construct(string $id, UpdateCommissionType|string $type, float $amount, float $earnings, string $currency, UpdateCommissionStatus|string $status, float $quantity, string $createdAt, string $updatedAt, UpdateCommissionPartner $partner, ?string $invoiceId = null, ?string $description = null, ?array $metadata = null, ?string $paidAt = null, ?string $userId = null, ?UpdateCommissionCustomer $customer = null)
     {
         $this->id = $id;
         $this->type = $type;

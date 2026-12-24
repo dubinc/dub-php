@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** If the partner was banned from the program, this is the reason for the ban. */
-enum BannedReason: string
+enum BannedReason: string implements \Dub\Utils\OpenEnum
 {
     case TosViolation = 'tos_violation';
     case InappropriateContent = 'inappropriate_content';

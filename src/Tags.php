@@ -374,7 +374,7 @@ class Tags
     }
 
     /**
-     * List all tags
+     * List tags
      *
      * Retrieve a paginated list of tags for the authenticated workspace.
      *

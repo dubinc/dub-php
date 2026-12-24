@@ -30,20 +30,20 @@ class ProgramApplicationCreatedEventPartner
     /**
      * The status of the partner's enrollment in the program.
      *
-     * @var \Dub\Models\Components\ProgramApplicationCreatedEventStatus $status
+     * @var \Dub\Models\Components\ProgramApplicationCreatedEventStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\ProgramApplicationCreatedEventStatus')]
-    public ProgramApplicationCreatedEventStatus $status;
+    public ProgramApplicationCreatedEventStatus|string $status;
 
     /**
      * The partner's network status on Dub.
      *
-     * @var \Dub\Models\Components\ProgramApplicationCreatedEventNetworkStatus $networkStatus
+     * @var \Dub\Models\Components\ProgramApplicationCreatedEventNetworkStatus|string $networkStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('networkStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\ProgramApplicationCreatedEventNetworkStatus')]
-    public ProgramApplicationCreatedEventNetworkStatus $networkStatus;
+    public ProgramApplicationCreatedEventNetworkStatus|string $networkStatus;
 
     /**
      * If the partner profile type is a company, this is the partner's legal company name.
@@ -80,11 +80,11 @@ class ProgramApplicationCreatedEventPartner
     /**
      * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
      *
-     * @var ?\Dub\Models\Components\ProgramApplicationCreatedEventDefaultPayoutMethod $defaultPayoutMethod
+     * @var \Dub\Models\Components\ProgramApplicationCreatedEventDefaultPayoutMethod|string|null $defaultPayoutMethod
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('defaultPayoutMethod')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\ProgramApplicationCreatedEventDefaultPayoutMethod|null')]
-    public ?ProgramApplicationCreatedEventDefaultPayoutMethod $defaultPayoutMethod;
+    public ProgramApplicationCreatedEventDefaultPayoutMethod|string|null $defaultPayoutMethod;
 
     /**
      * The date when the partner enabled payouts.
@@ -179,13 +179,13 @@ class ProgramApplicationCreatedEventPartner
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Components\ProgramApplicationCreatedEventStatus  $status
-     * @param  \Dub\Models\Components\ProgramApplicationCreatedEventNetworkStatus  $networkStatus
+     * @param  \Dub\Models\Components\ProgramApplicationCreatedEventStatus|string  $status
+     * @param  \Dub\Models\Components\ProgramApplicationCreatedEventNetworkStatus|string  $networkStatus
      * @param  ?string  $companyName
      * @param  ?string  $email
      * @param  ?string  $image
      * @param  ?string  $country
-     * @param  ?\Dub\Models\Components\ProgramApplicationCreatedEventDefaultPayoutMethod  $defaultPayoutMethod
+     * @param  \Dub\Models\Components\ProgramApplicationCreatedEventDefaultPayoutMethod|string|null  $defaultPayoutMethod
      * @param  ?string  $payoutsEnabledAt
      * @param  ?string  $description
      * @param  ?string  $groupId
@@ -198,7 +198,7 @@ class ProgramApplicationCreatedEventPartner
      * @param  ?array<\Dub\Models\Components\ProgramApplicationCreatedEventPlatforms>  $platforms
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, ProgramApplicationCreatedEventStatus $status, ProgramApplicationCreatedEventNetworkStatus $networkStatus, ?string $companyName = null, ?string $email = null, ?string $image = null, ?string $country = null, ?ProgramApplicationCreatedEventDefaultPayoutMethod $defaultPayoutMethod = null, ?string $payoutsEnabledAt = null, ?string $description = null, ?string $groupId = null, ?string $website = null, ?string $youtube = null, ?string $twitter = null, ?string $linkedin = null, ?string $instagram = null, ?string $tiktok = null, ?array $platforms = null)
+    public function __construct(string $id, string $name, ProgramApplicationCreatedEventStatus|string $status, ProgramApplicationCreatedEventNetworkStatus|string $networkStatus, ?string $companyName = null, ?string $email = null, ?string $image = null, ?string $country = null, ProgramApplicationCreatedEventDefaultPayoutMethod|string|null $defaultPayoutMethod = null, ?string $payoutsEnabledAt = null, ?string $description = null, ?string $groupId = null, ?string $website = null, ?string $youtube = null, ?string $twitter = null, ?string $linkedin = null, ?string $instagram = null, ?string $tiktok = null, ?array $platforms = null)
     {
         $this->id = $id;
         $this->name = $name;

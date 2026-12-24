@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-enum DiscountCodeWebhookEventType: string
+enum DiscountCodeWebhookEventType: string implements \Dub\Utils\OpenEnum
 {
     case Percentage = 'percentage';
     case Flat = 'flat';

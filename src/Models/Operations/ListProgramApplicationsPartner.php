@@ -30,20 +30,20 @@ class ListProgramApplicationsPartner
     /**
      * The status of the partner's enrollment in the program.
      *
-     * @var \Dub\Models\Operations\ListProgramApplicationsStatus $status
+     * @var \Dub\Models\Operations\ListProgramApplicationsStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListProgramApplicationsStatus')]
-    public ListProgramApplicationsStatus $status;
+    public ListProgramApplicationsStatus|string $status;
 
     /**
      * The partner's network status on Dub.
      *
-     * @var \Dub\Models\Operations\ListProgramApplicationsNetworkStatus $networkStatus
+     * @var \Dub\Models\Operations\ListProgramApplicationsNetworkStatus|string $networkStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('networkStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListProgramApplicationsNetworkStatus')]
-    public ListProgramApplicationsNetworkStatus $networkStatus;
+    public ListProgramApplicationsNetworkStatus|string $networkStatus;
 
     /**
      * If the partner profile type is a company, this is the partner's legal company name.
@@ -80,11 +80,11 @@ class ListProgramApplicationsPartner
     /**
      * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
      *
-     * @var ?\Dub\Models\Operations\ListProgramApplicationsDefaultPayoutMethod $defaultPayoutMethod
+     * @var \Dub\Models\Operations\ListProgramApplicationsDefaultPayoutMethod|string|null $defaultPayoutMethod
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('defaultPayoutMethod')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListProgramApplicationsDefaultPayoutMethod|null')]
-    public ?ListProgramApplicationsDefaultPayoutMethod $defaultPayoutMethod;
+    public ListProgramApplicationsDefaultPayoutMethod|string|null $defaultPayoutMethod;
 
     /**
      * The date when the partner enabled payouts.
@@ -179,13 +179,13 @@ class ListProgramApplicationsPartner
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Operations\ListProgramApplicationsStatus  $status
-     * @param  \Dub\Models\Operations\ListProgramApplicationsNetworkStatus  $networkStatus
+     * @param  \Dub\Models\Operations\ListProgramApplicationsStatus|string  $status
+     * @param  \Dub\Models\Operations\ListProgramApplicationsNetworkStatus|string  $networkStatus
      * @param  ?string  $companyName
      * @param  ?string  $email
      * @param  ?string  $image
      * @param  ?string  $country
-     * @param  ?\Dub\Models\Operations\ListProgramApplicationsDefaultPayoutMethod  $defaultPayoutMethod
+     * @param  \Dub\Models\Operations\ListProgramApplicationsDefaultPayoutMethod|string|null  $defaultPayoutMethod
      * @param  ?string  $payoutsEnabledAt
      * @param  ?string  $description
      * @param  ?string  $groupId
@@ -198,7 +198,7 @@ class ListProgramApplicationsPartner
      * @param  ?array<\Dub\Models\Operations\Platforms>  $platforms
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, ListProgramApplicationsStatus $status, ListProgramApplicationsNetworkStatus $networkStatus, ?string $companyName = null, ?string $email = null, ?string $image = null, ?string $country = null, ?ListProgramApplicationsDefaultPayoutMethod $defaultPayoutMethod = null, ?string $payoutsEnabledAt = null, ?string $description = null, ?string $groupId = null, ?string $website = null, ?string $youtube = null, ?string $twitter = null, ?string $linkedin = null, ?string $instagram = null, ?string $tiktok = null, ?array $platforms = null)
+    public function __construct(string $id, string $name, ListProgramApplicationsStatus|string $status, ListProgramApplicationsNetworkStatus|string $networkStatus, ?string $companyName = null, ?string $email = null, ?string $image = null, ?string $country = null, ListProgramApplicationsDefaultPayoutMethod|string|null $defaultPayoutMethod = null, ?string $payoutsEnabledAt = null, ?string $description = null, ?string $groupId = null, ?string $website = null, ?string $youtube = null, ?string $twitter = null, ?string $linkedin = null, ?string $instagram = null, ?string $tiktok = null, ?array $platforms = null)
     {
         $this->id = $id;
         $this->name = $name;

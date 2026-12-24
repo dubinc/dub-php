@@ -10,10 +10,11 @@ namespace Dub\Models\Components;
 
 
 /** The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal */
-enum ProgramApplicationCreatedEventDefaultPayoutMethod: string
+enum ProgramApplicationCreatedEventDefaultPayoutMethod: string implements \Dub\Utils\OpenEnum
 {
     case Connect = 'connect';
     case Stablecoin = 'stablecoin';
     case Paypal = 'paypal';
     case Tremendous = 'tremendous';
+    case Wire = 'wire';
 }

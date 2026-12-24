@@ -37,9 +37,17 @@ class EnumHandler implements SubscribingHandlerInterface
     }
 
     /** @phpstan-ignore-next-line */
-    public function serializeEnumToJson(JsonSerializationVisitor $visitor, \BackedEnum $data, array $type, Context $context): string|int
+    public function serializeEnumToJson(JsonSerializationVisitor $visitor, \BackedEnum|string|int $data, array $type, Context $context): string|int
     {
-        return $data->value;
+        if ($data instanceof \BackedEnum) {
+            return $data->value;
+        }
+
+        if (empty($type['open']) || $type['backingType'] !== get_debug_type($data)) {
+            throw new \TypeError('Expected an enum case or its allowed backing type.');
+        }
+
+        return $data;
     }
 
     /** @phpstan-ignore-next-line */
@@ -48,6 +56,10 @@ class EnumHandler implements SubscribingHandlerInterface
         $type = $type['params'][0]['name'] ?? null;
         if ($type === null || ! is_a($type, \BackedEnum::class, true)) {
             throw new \LogicException();
+        }
+
+        if (is_subclass_of($type, OpenEnum::class)) {
+            return $type::tryFrom($data) ?? UnionMatchContext::unrecognized($data, $context);
         }
 
         try {

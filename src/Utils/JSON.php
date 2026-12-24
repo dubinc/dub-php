@@ -22,7 +22,7 @@ class JSON
 {
     public static function createSerializer(): \Speakeasy\Serializer\Serializer
     {
-        return SerializerBuilder::create()->configureHandlers(
+        return SerializerBuilder::create()->enableEnumSupport()->configureHandlers(
             static function (HandlerRegistry $registry): void {
                 $registry->registerSubscribingHandler(new StdClassHandler());
                 $registry->registerSubscribingHandler(new ArrayCollectionHandler());

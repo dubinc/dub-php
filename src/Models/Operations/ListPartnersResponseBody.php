@@ -30,11 +30,11 @@ class ListPartnersResponseBody
     /**
      * The partner's network status on Dub.
      *
-     * @var \Dub\Models\Operations\NetworkStatus $networkStatus
+     * @var \Dub\Models\Operations\NetworkStatus|string $networkStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('networkStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\NetworkStatus')]
-    public NetworkStatus $networkStatus;
+    public NetworkStatus|string $networkStatus;
 
     /**
      * The program's unique ID on Dub.
@@ -62,11 +62,11 @@ class ListPartnersResponseBody
     /**
      * The status of the partner's enrollment in the program.
      *
-     * @var \Dub\Models\Operations\ListPartnersStatus $status
+     * @var \Dub\Models\Operations\ListPartnersStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListPartnersStatus')]
-    public ListPartnersStatus $status;
+    public ListPartnersStatus|string $status;
 
     /**
      * The partner's unique username on Dub.
@@ -111,11 +111,11 @@ class ListPartnersResponseBody
     /**
      * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
      *
-     * @var ?\Dub\Models\Operations\DefaultPayoutMethod $defaultPayoutMethod
+     * @var \Dub\Models\Operations\DefaultPayoutMethod|string|null $defaultPayoutMethod
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('defaultPayoutMethod')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\DefaultPayoutMethod|null')]
-    public ?DefaultPayoutMethod $defaultPayoutMethod;
+    public DefaultPayoutMethod|string|null $defaultPayoutMethod;
 
     /**
      * The partner's PayPal email (for receiving payouts via PayPal).
@@ -263,12 +263,12 @@ class ListPartnersResponseBody
     /**
      * If the partner was banned from the program, this is the reason for the ban.
      *
-     * @var ?\Dub\Models\Operations\BannedReason $bannedReason
+     * @var \Dub\Models\Operations\BannedReason|string|null $bannedReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('bannedReason')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\BannedReason|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?BannedReason $bannedReason = null;
+    public BannedReason|string|null $bannedReason = null;
 
     /**
      * Linked program application, including review outcome when applicable.
@@ -464,17 +464,17 @@ class ListPartnersResponseBody
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Operations\NetworkStatus  $networkStatus
+     * @param  \Dub\Models\Operations\NetworkStatus|string  $networkStatus
      * @param  string  $programId
      * @param  string  $partnerId
      * @param  string  $createdAt
-     * @param  \Dub\Models\Operations\ListPartnersStatus  $status
+     * @param  \Dub\Models\Operations\ListPartnersStatus|string  $status
      * @param  ?string  $username
      * @param  ?string  $email
      * @param  ?string  $image
      * @param  ?string  $country
      * @param  ?string  $companyName
-     * @param  ?\Dub\Models\Operations\DefaultPayoutMethod  $defaultPayoutMethod
+     * @param  \Dub\Models\Operations\DefaultPayoutMethod|string|null  $defaultPayoutMethod
      * @param  ?string  $paypalEmail
      * @param  ?string  $stripeConnectId
      * @param  ?string  $payoutsEnabledAt
@@ -499,7 +499,7 @@ class ListPartnersResponseBody
      * @param  ?string  $discountId
      * @param  ?string  $applicationId
      * @param  ?string  $bannedAt
-     * @param  ?\Dub\Models\Operations\BannedReason  $bannedReason
+     * @param  \Dub\Models\Operations\BannedReason|string|null  $bannedReason
      * @param  ?\Dub\Models\Operations\Application  $application
      * @param  ?float  $earningsPerClick
      * @param  ?float  $averageLifetimeValue
@@ -516,7 +516,7 @@ class ListPartnersResponseBody
      * @param  ?string  $trustedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, NetworkStatus $networkStatus, string $programId, string $partnerId, string $createdAt, ListPartnersStatus $status, ?string $username = null, ?string $email = null, ?string $image = null, ?string $country = null, ?string $companyName = null, ?DefaultPayoutMethod $defaultPayoutMethod = null, ?string $paypalEmail = null, ?string $stripeConnectId = null, ?string $payoutsEnabledAt = null, ?string $identityVerifiedAt = null, ?string $tenantId = null, ?array $links = null, ?array $tags = null, ?string $description = null, ?string $groupId = null, ?string $clickRewardId = null, ?string $leadRewardId = null, ?string $saleRewardId = null, ?string $referralRewardId = null, ?string $customRewardId = null, ?string $discountId = null, ?string $applicationId = null, ?string $bannedAt = null, ?BannedReason $bannedReason = null, ?Application $application = null, ?float $earningsPerClick = null, ?float $averageLifetimeValue = null, ?float $clickToLeadRate = null, ?float $clickToConversionRate = null, ?float $leadToConversionRate = null, ?float $returnOnAdSpend = null, ?string $website = null, ?string $youtube = null, ?string $twitter = null, ?string $linkedin = null, ?string $instagram = null, ?string $tiktok = null, ?string $trustedAt = null, ?float $totalCommissions = 0, ?float $totalClicks = 0, ?float $totalLeads = 0, ?float $totalConversions = 0, ?float $totalSales = 0, ?float $totalSaleAmount = 0, ?float $netRevenue = 0)
+    public function __construct(string $id, string $name, NetworkStatus|string $networkStatus, string $programId, string $partnerId, string $createdAt, ListPartnersStatus|string $status, ?string $username = null, ?string $email = null, ?string $image = null, ?string $country = null, ?string $companyName = null, DefaultPayoutMethod|string|null $defaultPayoutMethod = null, ?string $paypalEmail = null, ?string $stripeConnectId = null, ?string $payoutsEnabledAt = null, ?string $identityVerifiedAt = null, ?string $tenantId = null, ?array $links = null, ?array $tags = null, ?string $description = null, ?string $groupId = null, ?string $clickRewardId = null, ?string $leadRewardId = null, ?string $saleRewardId = null, ?string $referralRewardId = null, ?string $customRewardId = null, ?string $discountId = null, ?string $applicationId = null, ?string $bannedAt = null, BannedReason|string|null $bannedReason = null, ?Application $application = null, ?float $earningsPerClick = null, ?float $averageLifetimeValue = null, ?float $clickToLeadRate = null, ?float $clickToConversionRate = null, ?float $leadToConversionRate = null, ?float $returnOnAdSpend = null, ?string $website = null, ?string $youtube = null, ?string $twitter = null, ?string $linkedin = null, ?string $instagram = null, ?string $tiktok = null, ?string $trustedAt = null, ?float $totalCommissions = 0, ?float $totalClicks = 0, ?float $totalLeads = 0, ?float $totalConversions = 0, ?float $totalSales = 0, ?float $totalSaleAmount = 0, ?float $netRevenue = 0)
     {
         $this->id = $id;
         $this->name = $name;

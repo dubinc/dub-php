@@ -51,11 +51,11 @@ class ListMessagesResponseBody
     /**
      * Whether your program or the partner sent the message.
      *
-     * @var \Dub\Models\Operations\ListMessagesSourceType $sourceType
+     * @var \Dub\Models\Operations\ListMessagesSourceType|string $sourceType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sourceType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListMessagesSourceType')]
-    public ListMessagesSourceType $sourceType;
+    public ListMessagesSourceType|string $sourceType;
 
     /**
      * The partner in the conversation. `email` is `null` for partners from the network who haven't joined your program.
@@ -86,13 +86,13 @@ class ListMessagesResponseBody
      * @param  string  $createdAt
      * @param  string  $updatedAt
      * @param  array<\Dub\Models\Operations\Attachments>  $attachments
-     * @param  \Dub\Models\Operations\ListMessagesSourceType  $sourceType
+     * @param  \Dub\Models\Operations\ListMessagesSourceType|string  $sourceType
      * @param  \Dub\Models\Operations\ListMessagesPartner  $partner
      * @param  ?string  $readInApp
      * @param  ?string  $readInEmail
      * @phpstan-pure
      */
-    public function __construct(string $id, string $text, string $createdAt, string $updatedAt, array $attachments, ListMessagesSourceType $sourceType, ListMessagesPartner $partner, ?string $readInApp = null, ?string $readInEmail = null)
+    public function __construct(string $id, string $text, string $createdAt, string $updatedAt, array $attachments, ListMessagesSourceType|string $sourceType, ListMessagesPartner $partner, ?string $readInApp = null, ?string $readInEmail = null)
     {
         $this->id = $id;
         $this->text = $text;

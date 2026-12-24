@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-enum Provider: string
+enum Provider: string implements \Dub\Utils\OpenEnum
 {
     case Stripe = 'stripe';
     case Shopify = 'shopify';

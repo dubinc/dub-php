@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The type of trigger method: link click, QR scan, page view, deep link or direct attribution */
-enum Trigger: string
+enum Trigger: string implements \Dub\Utils\OpenEnum
 {
     case Qr = 'qr';
     case Link = 'link';

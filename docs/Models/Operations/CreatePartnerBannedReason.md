@@ -5,6 +5,8 @@ If the partner was banned from the program, this is the reason for the ban.
 
 ## Values
 
+Known values use native enum cases. An unrecognized value is returned as a `string` and can be passed back to the SDK.
+
 | Name                   | Value                  |
 | ---------------------- | ---------------------- |
 | `TosViolation`         | tos_violation          |
