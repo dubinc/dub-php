@@ -40,7 +40,7 @@ php:
   baseErrorName: DubError
   clientServerStatusCodesAsErrors: true
   defaultErrorName: SDKException
-  enableOpenEnums: false
+  enableOpenEnums: true
   flattenGlobalSecurity: true
   forwardCompatibleEnumsByDefault: false
   imports:
