@@ -39,11 +39,11 @@ class RejectBountySubmissionResponseBody
     /**
      * The status of the submission
      *
-     * @var \Dub\Models\Operations\RejectBountySubmissionStatus $status
+     * @var \Dub\Models\Operations\RejectBountySubmissionStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\RejectBountySubmissionStatus')]
-    public RejectBountySubmissionStatus $status;
+    public RejectBountySubmissionStatus|string $status;
 
     /**
      * The date and time the submission was created
@@ -157,7 +157,7 @@ class RejectBountySubmissionResponseBody
      * @param  string  $id
      * @param  string  $bountyId
      * @param  string  $partnerId
-     * @param  \Dub\Models\Operations\RejectBountySubmissionStatus  $status
+     * @param  \Dub\Models\Operations\RejectBountySubmissionStatus|string  $status
      * @param  string  $createdAt
      * @param  int  $periodNumber
      * @param  ?string  $description
@@ -173,7 +173,7 @@ class RejectBountySubmissionResponseBody
      * @param  ?int  $approvedSocialMetricThreshold
      * @phpstan-pure
      */
-    public function __construct(string $id, string $bountyId, string $partnerId, RejectBountySubmissionStatus $status, string $createdAt, int $periodNumber, ?string $description = null, ?array $urls = null, ?array $files = null, ?float $performanceCount = null, ?int $socialMetricCount = null, ?string $completedAt = null, ?string $reviewedAt = null, ?string $rejectionReason = null, ?string $rejectionNote = null, ?string $socialMetricsLastSyncedAt = null, ?int $approvedSocialMetricThreshold = null)
+    public function __construct(string $id, string $bountyId, string $partnerId, RejectBountySubmissionStatus|string $status, string $createdAt, int $periodNumber, ?string $description = null, ?array $urls = null, ?array $files = null, ?float $performanceCount = null, ?int $socialMetricCount = null, ?string $completedAt = null, ?string $reviewedAt = null, ?string $rejectionReason = null, ?string $rejectionNote = null, ?string $socialMetricsLastSyncedAt = null, ?int $approvedSocialMetricThreshold = null)
     {
         $this->id = $id;
         $this->bountyId = $bountyId;

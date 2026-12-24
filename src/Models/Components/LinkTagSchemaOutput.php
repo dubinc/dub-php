@@ -30,19 +30,19 @@ class LinkTagSchemaOutput
     /**
      * The color of the tag.
      *
-     * @var \Dub\Models\Components\Color $color
+     * @var \Dub\Models\Components\Color|string $color
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('color')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\Color')]
-    public Color $color;
+    public Color|string $color;
 
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Components\Color  $color
+     * @param  \Dub\Models\Components\Color|string  $color
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, Color $color)
+    public function __construct(string $id, string $name, Color|string $color)
     {
         $this->id = $id;
         $this->name = $name;

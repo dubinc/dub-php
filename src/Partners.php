@@ -705,7 +705,7 @@ class Partners
     }
 
     /**
-     * List all partners in the network
+     * List partners in the network
      *
      * List the partners in the Dub partner network for your program. The partner network must be enabled for the program.
      *
@@ -869,7 +869,7 @@ class Partners
     }
 
     /**
-     * List all partners
+     * List partners
      *
      * List all partners for a partner program.
      *
@@ -1362,7 +1362,7 @@ class Partners
     }
 
     /**
-     * Retrieve a partner's links.
+     * List links for a partner
      *
      * Retrieve a partner's links by their partner ID or tenant ID.
      *
@@ -2030,7 +2030,7 @@ class Partners
     /**
      * Upsert a link for a partner
      *
-     * Upsert a link for a partner that is enrolled in your program. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+     * Upsert a link for a partner that is enrolled in your program. If the partner already has a link with the same URL, return it (or update it if there are any changes). Otherwise, a new link will be created.
      *
      * @param  ?\Dub\Models\Operations\UpsertPartnerLinkRequestBody  $request
      * @return \Dub\Models\Operations\UpsertPartnerLinkResponse

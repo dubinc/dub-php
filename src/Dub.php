@@ -46,8 +46,6 @@ class Dub
 
     public EmbedTokens $embedTokens;
 
-    public QRCodes $qrCodes;
-
     public Bounties $bounties;
 
     public Messages $messages;
@@ -82,7 +80,6 @@ class Dub
         $this->commissions = new Commissions($this->sdkConfiguration);
         $this->payouts = new Payouts($this->sdkConfiguration);
         $this->embedTokens = new EmbedTokens($this->sdkConfiguration);
-        $this->qrCodes = new QRCodes($this->sdkConfiguration);
         $this->bounties = new Bounties($this->sdkConfiguration);
         $this->messages = new Messages($this->sdkConfiguration);
         $this->initHooks();

@@ -30,11 +30,11 @@ class NetworkPartner
     /**
      * The partner's profile type on Dub.
      *
-     * @var \Dub\Models\Components\ProfileType $profileType
+     * @var \Dub\Models\Components\ProfileType|string $profileType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('profileType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\ProfileType')]
-    public ProfileType $profileType;
+    public ProfileType|string $profileType;
 
     /**
      * The date when the partner was created on Dub.
@@ -47,16 +47,16 @@ class NetworkPartner
     /**
      * The partner's network status on Dub.
      *
-     * @var \Dub\Models\Components\NetworkStatus $networkStatus
+     * @var \Dub\Models\Components\NetworkStatus|string $networkStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('networkStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\NetworkStatus')]
-    public NetworkStatus $networkStatus;
+    public NetworkStatus|string $networkStatus;
 
     /**
      * The categories of the programs the partner is approved in. Only set for the `discover` status.
      *
-     * @var array<\Dub\Models\Components\Categories> $categories
+     * @var array<\Dub\Models\Components\Categories|string> $categories
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('categories')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Dub\Models\Components\Categories>')]
@@ -98,7 +98,7 @@ class NetworkPartner
     /**
      * The partner's preferred earning structures.
      *
-     * @var ?array<\Dub\Models\Components\PreferredEarningStructures> $preferredEarningStructures
+     * @var ?array<\Dub\Models\Components\PreferredEarningStructures|string> $preferredEarningStructures
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('preferredEarningStructures')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Dub\Models\Components\PreferredEarningStructures>|null')]
@@ -108,7 +108,7 @@ class NetworkPartner
     /**
      * The partner's sales channels.
      *
-     * @var ?array<\Dub\Models\Components\SalesChannels> $salesChannels
+     * @var ?array<\Dub\Models\Components\SalesChannels|string> $salesChannels
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('salesChannels')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Dub\Models\Components\SalesChannels>|null')]
@@ -118,11 +118,11 @@ class NetworkPartner
     /**
      * The partner's identity verification status. Null means not yet initiated.
      *
-     * @var ?\Dub\Models\Components\IdentityVerificationStatus $identityVerificationStatus
+     * @var \Dub\Models\Components\IdentityVerificationStatus|string|null $identityVerificationStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('identityVerificationStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\IdentityVerificationStatus|null')]
-    public ?IdentityVerificationStatus $identityVerificationStatus;
+    public IdentityVerificationStatus|string|null $identityVerificationStatus;
 
     /**
      * The date when the partner's identity was verified.
@@ -176,37 +176,37 @@ class NetworkPartner
     /**
      * The partner's monthly traffic.
      *
-     * @var ?\Dub\Models\Components\MonthlyTraffic $monthlyTraffic
+     * @var \Dub\Models\Components\MonthlyTraffic|string|null $monthlyTraffic
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('monthlyTraffic')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\MonthlyTraffic|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?MonthlyTraffic $monthlyTraffic = null;
+    public MonthlyTraffic|string|null $monthlyTraffic = null;
 
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Components\ProfileType  $profileType
+     * @param  \Dub\Models\Components\ProfileType|string  $profileType
      * @param  string  $createdAt
-     * @param  \Dub\Models\Components\NetworkStatus  $networkStatus
-     * @param  array<\Dub\Models\Components\Categories>  $categories
+     * @param  \Dub\Models\Components\NetworkStatus|string  $networkStatus
+     * @param  array<\Dub\Models\Components\Categories|string>  $categories
      * @param  array<\Dub\Models\Components\Platforms>  $platforms
      * @param  ?string  $companyName
      * @param  ?string  $country
      * @param  ?string  $image
-     * @param  ?array<\Dub\Models\Components\PreferredEarningStructures>  $preferredEarningStructures
-     * @param  ?array<\Dub\Models\Components\SalesChannels>  $salesChannels
-     * @param  ?\Dub\Models\Components\IdentityVerificationStatus  $identityVerificationStatus
+     * @param  ?array<\Dub\Models\Components\PreferredEarningStructures|string>  $preferredEarningStructures
+     * @param  ?array<\Dub\Models\Components\SalesChannels|string>  $salesChannels
+     * @param  \Dub\Models\Components\IdentityVerificationStatus|string|null  $identityVerificationStatus
      * @param  ?string  $identityVerifiedAt
      * @param  ?string  $starredAt
      * @param  ?string  $invitedAt
      * @param  ?string  $ignoredAt
      * @param  ?string  $recruitedAt
      * @param  ?string  $description
-     * @param  ?\Dub\Models\Components\MonthlyTraffic  $monthlyTraffic
+     * @param  \Dub\Models\Components\MonthlyTraffic|string|null  $monthlyTraffic
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, ProfileType $profileType, string $createdAt, NetworkStatus $networkStatus, array $categories, array $platforms, ?string $companyName = null, ?string $country = null, ?string $image = null, ?array $preferredEarningStructures = null, ?array $salesChannels = null, ?IdentityVerificationStatus $identityVerificationStatus = null, ?string $identityVerifiedAt = null, ?string $starredAt = null, ?string $invitedAt = null, ?string $ignoredAt = null, ?string $recruitedAt = null, ?string $description = null, ?MonthlyTraffic $monthlyTraffic = null)
+    public function __construct(string $id, string $name, ProfileType|string $profileType, string $createdAt, NetworkStatus|string $networkStatus, array $categories, array $platforms, ?string $companyName = null, ?string $country = null, ?string $image = null, ?array $preferredEarningStructures = null, ?array $salesChannels = null, IdentityVerificationStatus|string|null $identityVerificationStatus = null, ?string $identityVerifiedAt = null, ?string $starredAt = null, ?string $invitedAt = null, ?string $ignoredAt = null, ?string $recruitedAt = null, ?string $description = null, MonthlyTraffic|string|null $monthlyTraffic = null)
     {
         $this->id = $id;
         $this->name = $name;

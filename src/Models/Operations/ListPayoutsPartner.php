@@ -30,11 +30,11 @@ class ListPayoutsPartner
     /**
      * The partner's network status on Dub.
      *
-     * @var \Dub\Models\Operations\ListPayoutsNetworkStatus $networkStatus
+     * @var \Dub\Models\Operations\ListPayoutsNetworkStatus|string $networkStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('networkStatus')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListPayoutsNetworkStatus')]
-    public ListPayoutsNetworkStatus $networkStatus;
+    public ListPayoutsNetworkStatus|string $networkStatus;
 
     /**
      * The partner's email address. Should be a unique value across Dub.
@@ -55,11 +55,11 @@ class ListPayoutsPartner
     /**
      * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
      *
-     * @var ?\Dub\Models\Operations\ListPayoutsDefaultPayoutMethod $defaultPayoutMethod
+     * @var \Dub\Models\Operations\ListPayoutsDefaultPayoutMethod|string|null $defaultPayoutMethod
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('defaultPayoutMethod')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListPayoutsDefaultPayoutMethod|null')]
-    public ?ListPayoutsDefaultPayoutMethod $defaultPayoutMethod;
+    public ListPayoutsDefaultPayoutMethod|string|null $defaultPayoutMethod;
 
     /**
      * The date when the partner enabled payouts.
@@ -97,17 +97,17 @@ class ListPayoutsPartner
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Operations\ListPayoutsNetworkStatus  $networkStatus
+     * @param  \Dub\Models\Operations\ListPayoutsNetworkStatus|string  $networkStatus
      * @param  ?string  $email
      * @param  ?string  $image
-     * @param  ?\Dub\Models\Operations\ListPayoutsDefaultPayoutMethod  $defaultPayoutMethod
+     * @param  \Dub\Models\Operations\ListPayoutsDefaultPayoutMethod|string|null  $defaultPayoutMethod
      * @param  ?string  $payoutsEnabledAt
      * @param  ?string  $country
      * @param  ?string  $tenantId
      * @param  ?string  $groupId
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, ListPayoutsNetworkStatus $networkStatus, ?string $email = null, ?string $image = null, ?ListPayoutsDefaultPayoutMethod $defaultPayoutMethod = null, ?string $payoutsEnabledAt = null, ?string $country = null, ?string $tenantId = null, ?string $groupId = null)
+    public function __construct(string $id, string $name, ListPayoutsNetworkStatus|string $networkStatus, ?string $email = null, ?string $image = null, ListPayoutsDefaultPayoutMethod|string|null $defaultPayoutMethod = null, ?string $payoutsEnabledAt = null, ?string $country = null, ?string $tenantId = null, ?string $groupId = null)
     {
         $this->id = $id;
         $this->name = $name;

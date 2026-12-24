@@ -15,11 +15,11 @@ class Application
     /**
      * Preset reason when the application was rejected.
      *
-     * @var ?\Dub\Models\Components\RejectionReason $rejectionReason
+     * @var \Dub\Models\Components\RejectionReason|string|null $rejectionReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('rejectionReason')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\RejectionReason|null')]
-    public ?RejectionReason $rejectionReason;
+    public RejectionReason|string|null $rejectionReason;
 
     /**
      * Free-form note when the application was rejected.
@@ -38,12 +38,12 @@ class Application
     public ?string $reviewedAt;
 
     /**
-     * @param  ?\Dub\Models\Components\RejectionReason  $rejectionReason
+     * @param  \Dub\Models\Components\RejectionReason|string|null  $rejectionReason
      * @param  ?string  $rejectionNote
      * @param  ?string  $reviewedAt
      * @phpstan-pure
      */
-    public function __construct(?RejectionReason $rejectionReason = null, ?string $rejectionNote = null, ?string $reviewedAt = null)
+    public function __construct(RejectionReason|string|null $rejectionReason = null, ?string $rejectionNote = null, ?string $reviewedAt = null)
     {
         $this->rejectionReason = $rejectionReason;
         $this->rejectionNote = $rejectionNote;

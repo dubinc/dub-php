@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Operations;
 
 
-enum ListPayoutsStatus: string
+enum ListPayoutsStatus: string implements \Dub\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Processing = 'processing';

@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The partner's profile type on Dub. */
-enum ProfileType: string
+enum ProfileType: string implements \Dub\Utils\OpenEnum
 {
     case Individual = 'individual';
     case Company = 'company';

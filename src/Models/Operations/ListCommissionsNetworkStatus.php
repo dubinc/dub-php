@@ -10,7 +10,7 @@ namespace Dub\Models\Operations;
 
 
 /** The partner's network status on Dub. */
-enum ListCommissionsNetworkStatus: string
+enum ListCommissionsNetworkStatus: string implements \Dub\Utils\OpenEnum
 {
     case Draft = 'draft';
     case Submitted = 'submitted';

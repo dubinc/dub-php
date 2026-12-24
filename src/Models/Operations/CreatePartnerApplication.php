@@ -15,11 +15,11 @@ class CreatePartnerApplication
     /**
      * Preset reason when the application was rejected.
      *
-     * @var ?\Dub\Models\Operations\CreatePartnerRejectionReason $rejectionReason
+     * @var \Dub\Models\Operations\CreatePartnerRejectionReason|string|null $rejectionReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('rejectionReason')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\CreatePartnerRejectionReason|null')]
-    public ?CreatePartnerRejectionReason $rejectionReason;
+    public CreatePartnerRejectionReason|string|null $rejectionReason;
 
     /**
      * Free-form note when the application was rejected.
@@ -38,12 +38,12 @@ class CreatePartnerApplication
     public ?string $reviewedAt;
 
     /**
-     * @param  ?\Dub\Models\Operations\CreatePartnerRejectionReason  $rejectionReason
+     * @param  \Dub\Models\Operations\CreatePartnerRejectionReason|string|null  $rejectionReason
      * @param  ?string  $rejectionNote
      * @param  ?string  $reviewedAt
      * @phpstan-pure
      */
-    public function __construct(?CreatePartnerRejectionReason $rejectionReason = null, ?string $rejectionNote = null, ?string $reviewedAt = null)
+    public function __construct(CreatePartnerRejectionReason|string|null $rejectionReason = null, ?string $rejectionNote = null, ?string $reviewedAt = null)
     {
         $this->rejectionReason = $rejectionReason;
         $this->rejectionNote = $rejectionNote;

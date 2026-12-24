@@ -13,11 +13,11 @@ class Platforms
 {
     /**
      *
-     * @var \Dub\Models\Operations\ListProgramApplicationsType $type
+     * @var \Dub\Models\Operations\ListProgramApplicationsType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListProgramApplicationsType')]
-    public ListProgramApplicationsType $type;
+    public ListProgramApplicationsType|string $type;
 
     /**
      *
@@ -61,7 +61,7 @@ class Platforms
     public ?int $views = null;
 
     /**
-     * @param  \Dub\Models\Operations\ListProgramApplicationsType  $type
+     * @param  \Dub\Models\Operations\ListProgramApplicationsType|string  $type
      * @param  string  $identifier
      * @param  ?string  $verifiedAt
      * @param  ?int  $subscribers
@@ -69,7 +69,7 @@ class Platforms
      * @param  ?int  $views
      * @phpstan-pure
      */
-    public function __construct(ListProgramApplicationsType $type, string $identifier, ?string $verifiedAt = null, ?int $subscribers = 0, ?int $posts = 0, ?int $views = 0)
+    public function __construct(ListProgramApplicationsType|string $type, string $identifier, ?string $verifiedAt = null, ?int $subscribers = 0, ?int $posts = 0, ?int $views = 0)
     {
         $this->type = $type;
         $this->identifier = $identifier;

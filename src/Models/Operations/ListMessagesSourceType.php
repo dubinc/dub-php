@@ -10,7 +10,7 @@ namespace Dub\Models\Operations;
 
 
 /** Whether your program or the partner sent the message. */
-enum ListMessagesSourceType: string
+enum ListMessagesSourceType: string implements \Dub\Utils\OpenEnum
 {
     case Program = 'program';
     case Partner = 'partner';

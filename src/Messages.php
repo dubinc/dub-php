@@ -210,7 +210,7 @@ class Messages
     }
 
     /**
-     * List all messages
+     * List messages
      *
      * Retrieve a paginated list of direct messages between your partner program and its partners, newest first.
      *

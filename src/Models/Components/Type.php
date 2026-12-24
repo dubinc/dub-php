@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-enum Type: string
+enum Type: string implements \Dub\Utils\OpenEnum
 {
     case Default = 'default';
     case Mega = 'mega';

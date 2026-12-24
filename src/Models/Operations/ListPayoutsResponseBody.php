@@ -34,11 +34,11 @@ class ListPayoutsResponseBody
 
     /**
      *
-     * @var \Dub\Models\Operations\ListPayoutsStatus $status
+     * @var \Dub\Models\Operations\ListPayoutsStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListPayoutsStatus')]
-    public ListPayoutsStatus $status;
+    public ListPayoutsStatus|string $status;
 
     /**
      *
@@ -100,19 +100,19 @@ class ListPayoutsResponseBody
 
     /**
      *
-     * @var ?\Dub\Models\Operations\ListPayoutsMode $mode
+     * @var \Dub\Models\Operations\ListPayoutsMode|string|null $mode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mode')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\ListPayoutsMode|null')]
-    public ?ListPayoutsMode $mode;
+    public ListPayoutsMode|string|null $mode;
 
     /**
      *
-     * @var ?\Dub\Models\Operations\Method $method
+     * @var \Dub\Models\Operations\Method|string|null $method
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('method')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\Method|null')]
-    public ?Method $method;
+    public Method|string|null $method;
 
     /**
      *
@@ -151,7 +151,7 @@ class ListPayoutsResponseBody
      * @param  string  $id
      * @param  float  $amount
      * @param  string  $currency
-     * @param  \Dub\Models\Operations\ListPayoutsStatus  $status
+     * @param  \Dub\Models\Operations\ListPayoutsStatus|string  $status
      * @param  string  $createdAt
      * @param  \Dub\Models\Operations\ListPayoutsPartner  $partner
      * @param  ?string  $invoiceId
@@ -160,15 +160,15 @@ class ListPayoutsResponseBody
      * @param  ?string  $updatedAt
      * @param  ?string  $initiatedAt
      * @param  ?string  $paidAt
-     * @param  ?\Dub\Models\Operations\ListPayoutsMode  $mode
-     * @param  ?\Dub\Models\Operations\Method  $method
+     * @param  \Dub\Models\Operations\ListPayoutsMode|string|null  $mode
+     * @param  \Dub\Models\Operations\Method|string|null  $method
      * @param  ?string  $description
      * @param  ?string  $failureReason
      * @param  ?string  $traceId
      * @param  ?\Dub\Models\Operations\User  $user
      * @phpstan-pure
      */
-    public function __construct(string $id, float $amount, string $currency, ListPayoutsStatus $status, string $createdAt, ListPayoutsPartner $partner, ?string $invoiceId = null, ?string $periodStart = null, ?string $periodEnd = null, ?string $updatedAt = null, ?string $initiatedAt = null, ?string $paidAt = null, ?ListPayoutsMode $mode = null, ?Method $method = null, ?string $description = null, ?string $failureReason = null, ?string $traceId = null, ?User $user = null)
+    public function __construct(string $id, float $amount, string $currency, ListPayoutsStatus|string $status, string $createdAt, ListPayoutsPartner $partner, ?string $invoiceId = null, ?string $periodStart = null, ?string $periodEnd = null, ?string $updatedAt = null, ?string $initiatedAt = null, ?string $paidAt = null, ListPayoutsMode|string|null $mode = null, Method|string|null $method = null, ?string $description = null, ?string $failureReason = null, ?string $traceId = null, ?User $user = null)
     {
         $this->id = $id;
         $this->amount = $amount;

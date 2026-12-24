@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-enum NetworkPartnerType: string
+enum NetworkPartnerType: string implements \Dub\Utils\OpenEnum
 {
     case Website = 'website';
     case Youtube = 'youtube';

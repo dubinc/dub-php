@@ -10,7 +10,7 @@ namespace Dub\Models\Operations;
 
 
 /** The payment processor via which the sale was made. */
-enum ResponseBodyPaymentProcessor: string
+enum ResponseBodyPaymentProcessor: string implements \Dub\Utils\OpenEnum
 {
     case Stripe = 'stripe';
     case Shopify = 'shopify';

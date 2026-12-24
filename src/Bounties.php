@@ -217,7 +217,7 @@ class Bounties
     }
 
     /**
-     * List bounty submissions
+     * List submissions for a bounty
      *
      * List all submissions for a specific bounty in your partner program.
      *

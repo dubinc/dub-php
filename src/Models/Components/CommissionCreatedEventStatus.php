@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The current status of the commission. */
-enum CommissionCreatedEventStatus: string
+enum CommissionCreatedEventStatus: string implements \Dub\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Processed = 'processed';

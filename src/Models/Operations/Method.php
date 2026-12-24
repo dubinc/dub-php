@@ -9,10 +9,11 @@ declare(strict_types=1);
 namespace Dub\Models\Operations;
 
 
-enum Method: string
+enum Method: string implements \Dub\Utils\OpenEnum
 {
     case Connect = 'connect';
     case Stablecoin = 'stablecoin';
     case Paypal = 'paypal';
     case Tremendous = 'tremendous';
+    case Wire = 'wire';
 }

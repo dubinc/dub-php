@@ -22,18 +22,18 @@ class BulkUpdateCommissionsResponseBody
     /**
      * The current status of the commission.
      *
-     * @var \Dub\Models\Operations\BulkUpdateCommissionsCommissionsStatus $status
+     * @var \Dub\Models\Operations\BulkUpdateCommissionsCommissionsStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\BulkUpdateCommissionsCommissionsStatus')]
-    public BulkUpdateCommissionsCommissionsStatus $status;
+    public BulkUpdateCommissionsCommissionsStatus|string $status;
 
     /**
      * @param  string  $id
-     * @param  \Dub\Models\Operations\BulkUpdateCommissionsCommissionsStatus  $status
+     * @param  \Dub\Models\Operations\BulkUpdateCommissionsCommissionsStatus|string  $status
      * @phpstan-pure
      */
-    public function __construct(string $id, BulkUpdateCommissionsCommissionsStatus $status)
+    public function __construct(string $id, BulkUpdateCommissionsCommissionsStatus|string $status)
     {
         $this->id = $id;
         $this->status = $status;

@@ -14,11 +14,11 @@ class AnalyticsContinents
     /**
      * The 2-letter ISO 3166-1 code representing the continent associated with the location of the user.
      *
-     * @var \Dub\Models\Components\Continent $continent
+     * @var \Dub\Models\Components\Continent|string $continent
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('continent')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\Continent')]
-    public Continent $continent;
+    public Continent|string $continent;
 
     /**
      * The number of clicks from this continent
@@ -57,14 +57,14 @@ class AnalyticsContinents
     public ?float $saleAmount = null;
 
     /**
-     * @param  \Dub\Models\Components\Continent  $continent
+     * @param  \Dub\Models\Components\Continent|string  $continent
      * @param  ?float  $clicks
      * @param  ?float  $leads
      * @param  ?float  $sales
      * @param  ?float  $saleAmount
      * @phpstan-pure
      */
-    public function __construct(Continent $continent, ?float $clicks = 0, ?float $leads = 0, ?float $sales = 0, ?float $saleAmount = 0)
+    public function __construct(Continent|string $continent, ?float $clicks = 0, ?float $leads = 0, ?float $sales = 0, ?float $saleAmount = 0)
     {
         $this->continent = $continent;
         $this->clicks = $clicks;

@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The color of the tag. */
-enum LinkTagSchemaColor: string
+enum LinkTagSchemaColor: string implements \Dub\Utils\OpenEnum
 {
     case Red = 'red';
     case Yellow = 'yellow';

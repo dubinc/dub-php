@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The type of commission. Can be `click`, `lead`, `sale`, `referral`, or `custom`. */
-enum CommissionCreatedEventType: string
+enum CommissionCreatedEventType: string implements \Dub\Utils\OpenEnum
 {
     case Click = 'click';
     case Lead = 'lead';

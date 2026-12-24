@@ -10,7 +10,7 @@ namespace Dub\Models\Operations;
 
 
 /** The status of the submission */
-enum ApproveBountySubmissionStatus: string
+enum ApproveBountySubmissionStatus: string implements \Dub\Utils\OpenEnum
 {
     case Draft = 'draft';
     case Submitted = 'submitted';

@@ -541,7 +541,7 @@ class Domains
     }
 
     /**
-     * List all domains
+     * List domains
      *
      * Retrieve a paginated list of domains for the authenticated workspace.
      *
@@ -741,7 +741,7 @@ class Domains
         }
     }
     /**
-     * List all domains
+     * List domains
      *
      * Retrieve a paginated list of domains for the authenticated workspace.
      *

@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The color of the tag. */
-enum Color: string
+enum Color: string implements \Dub\Utils\OpenEnum
 {
     case Red = 'red';
     case Yellow = 'yellow';

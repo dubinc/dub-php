@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Operations;
 
 
-enum ListProgramApplicationsType: string
+enum ListProgramApplicationsType: string implements \Dub\Utils\OpenEnum
 {
     case Website = 'website';
     case Youtube = 'youtube';

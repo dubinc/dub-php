@@ -30,11 +30,11 @@ class ProgramApplicationSubmittedEventPartner
     /**
      * The status of the partner's enrollment in the program.
      *
-     * @var \Dub\Models\Components\ProgramApplicationSubmittedEventStatus $status
+     * @var \Dub\Models\Components\ProgramApplicationSubmittedEventStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\ProgramApplicationSubmittedEventStatus')]
-    public ProgramApplicationSubmittedEventStatus $status;
+    public ProgramApplicationSubmittedEventStatus|string $status;
 
     /**
      * If the partner profile type is a company, this is the partner's legal company name.
@@ -143,7 +143,7 @@ class ProgramApplicationSubmittedEventPartner
     /**
      * @param  string  $id
      * @param  string  $name
-     * @param  \Dub\Models\Components\ProgramApplicationSubmittedEventStatus  $status
+     * @param  \Dub\Models\Components\ProgramApplicationSubmittedEventStatus|string  $status
      * @param  ?string  $companyName
      * @param  ?string  $email
      * @param  ?string  $image
@@ -158,7 +158,7 @@ class ProgramApplicationSubmittedEventPartner
      * @param  ?string  $tiktok
      * @phpstan-pure
      */
-    public function __construct(string $id, string $name, ProgramApplicationSubmittedEventStatus $status, ?string $companyName = null, ?string $email = null, ?string $image = null, ?string $country = null, ?string $description = null, ?string $groupId = null, ?string $website = null, ?string $youtube = null, ?string $twitter = null, ?string $linkedin = null, ?string $instagram = null, ?string $tiktok = null)
+    public function __construct(string $id, string $name, ProgramApplicationSubmittedEventStatus|string $status, ?string $companyName = null, ?string $email = null, ?string $image = null, ?string $country = null, ?string $description = null, ?string $groupId = null, ?string $website = null, ?string $youtube = null, ?string $twitter = null, ?string $linkedin = null, ?string $instagram = null, ?string $tiktok = null)
     {
         $this->id = $id;
         $this->name = $name;

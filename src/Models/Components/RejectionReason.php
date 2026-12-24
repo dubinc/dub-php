@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** Preset reason when the application was rejected. */
-enum RejectionReason: string
+enum RejectionReason: string implements \Dub\Utils\OpenEnum
 {
     case NeedsMoreDetail = 'needsMoreDetail';
     case DoesNotMeetRequirements = 'doesNotMeetRequirements';

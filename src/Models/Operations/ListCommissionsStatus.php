@@ -10,7 +10,7 @@ namespace Dub\Models\Operations;
 
 
 /** The current status of the commission. */
-enum ListCommissionsStatus: string
+enum ListCommissionsStatus: string implements \Dub\Utils\OpenEnum
 {
     case Pending = 'pending';
     case Processed = 'processed';

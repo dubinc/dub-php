@@ -27,11 +27,11 @@ class Discount
 
     /**
      *
-     * @var \Dub\Models\Operations\GetCustomersType $type
+     * @var \Dub\Models\Operations\GetCustomersType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Operations\GetCustomersType')]
-    public GetCustomersType $type;
+    public GetCustomersType|string $type;
 
     /**
      *
@@ -73,7 +73,7 @@ class Discount
     /**
      * @param  string  $id
      * @param  float  $amount
-     * @param  \Dub\Models\Operations\GetCustomersType  $type
+     * @param  \Dub\Models\Operations\GetCustomersType|string  $type
      * @param  ?float  $maxDuration
      * @param  ?string  $couponId
      * @param  ?string  $couponTestId
@@ -81,7 +81,7 @@ class Discount
      * @param  ?float  $partnersCount
      * @phpstan-pure
      */
-    public function __construct(string $id, float $amount, GetCustomersType $type, ?float $maxDuration = null, ?string $couponId = null, ?string $couponTestId = null, ?string $description = null, ?float $partnersCount = null)
+    public function __construct(string $id, float $amount, GetCustomersType|string $type, ?float $maxDuration = null, ?string $couponId = null, ?string $couponTestId = null, ?string $description = null, ?float $partnersCount = null)
     {
         $this->id = $id;
         $this->amount = $amount;

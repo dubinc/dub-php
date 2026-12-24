@@ -27,19 +27,19 @@ class Discount
 
     /**
      *
-     * @var \Dub\Models\Components\DiscountCodeWebhookEventType $type
+     * @var \Dub\Models\Components\DiscountCodeWebhookEventType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\DiscountCodeWebhookEventType')]
-    public DiscountCodeWebhookEventType $type;
+    public DiscountCodeWebhookEventType|string $type;
 
     /**
      *
-     * @var \Dub\Models\Components\Provider $provider
+     * @var \Dub\Models\Components\Provider|string $provider
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('provider')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\Provider')]
-    public Provider $provider;
+    public Provider|string $provider;
 
     /**
      *
@@ -51,12 +51,12 @@ class Discount
     /**
      * @param  string  $id
      * @param  float  $amount
-     * @param  \Dub\Models\Components\DiscountCodeWebhookEventType  $type
-     * @param  \Dub\Models\Components\Provider  $provider
+     * @param  \Dub\Models\Components\DiscountCodeWebhookEventType|string  $type
+     * @param  \Dub\Models\Components\Provider|string  $provider
      * @param  ?float  $maxDuration
      * @phpstan-pure
      */
-    public function __construct(string $id, float $amount, DiscountCodeWebhookEventType $type, Provider $provider, ?float $maxDuration = null)
+    public function __construct(string $id, float $amount, DiscountCodeWebhookEventType|string $type, Provider|string $provider, ?float $maxDuration = null)
     {
         $this->id = $id;
         $this->amount = $amount;

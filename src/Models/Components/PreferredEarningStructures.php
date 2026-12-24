@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-enum PreferredEarningStructures: string
+enum PreferredEarningStructures: string implements \Dub\Utils\OpenEnum
 {
     case RevenueShare = 'Revenue_Share';
     case PerLead = 'Per_Lead';

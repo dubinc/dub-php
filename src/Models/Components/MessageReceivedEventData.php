@@ -51,11 +51,11 @@ class MessageReceivedEventData
     /**
      * Whether your program or the partner sent the message.
      *
-     * @var \Dub\Models\Components\SourceType $sourceType
+     * @var \Dub\Models\Components\SourceType|string $sourceType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sourceType')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\SourceType')]
-    public SourceType $sourceType;
+    public SourceType|string $sourceType;
 
     /**
      * The partner in the conversation. `email` is `null` for partners from the network who haven't joined your program.
@@ -86,13 +86,13 @@ class MessageReceivedEventData
      * @param  string  $createdAt
      * @param  string  $updatedAt
      * @param  array<\Dub\Models\Components\Attachments>  $attachments
-     * @param  \Dub\Models\Components\SourceType  $sourceType
+     * @param  \Dub\Models\Components\SourceType|string  $sourceType
      * @param  \Dub\Models\Components\MessageReceivedEventPartner  $partner
      * @param  ?string  $readInApp
      * @param  ?string  $readInEmail
      * @phpstan-pure
      */
-    public function __construct(string $id, string $text, string $createdAt, string $updatedAt, array $attachments, SourceType $sourceType, MessageReceivedEventPartner $partner, ?string $readInApp = null, ?string $readInEmail = null)
+    public function __construct(string $id, string $text, string $createdAt, string $updatedAt, array $attachments, SourceType|string $sourceType, MessageReceivedEventPartner $partner, ?string $readInApp = null, ?string $readInEmail = null)
     {
         $this->id = $id;
         $this->text = $text;

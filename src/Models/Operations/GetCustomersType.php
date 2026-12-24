@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Operations;
 
 
-enum GetCustomersType: string
+enum GetCustomersType: string implements \Dub\Utils\OpenEnum
 {
     case Percentage = 'percentage';
     case Flat = 'flat';

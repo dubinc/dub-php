@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Components;
 
 
-enum ProgramApplicationCreatedEventType: string
+enum ProgramApplicationCreatedEventType: string implements \Dub\Utils\OpenEnum
 {
     case Website = 'website';
     case Youtube = 'youtube';

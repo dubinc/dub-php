@@ -10,7 +10,7 @@ namespace Dub\Models\Components;
 
 
 /** The partner's monthly traffic. */
-enum MonthlyTraffic: string
+enum MonthlyTraffic: string implements \Dub\Utils\OpenEnum
 {
     case ZeroToOneThousand = 'ZeroToOneThousand';
     case OneThousandToTenThousand = 'OneThousandToTenThousand';

@@ -22,11 +22,11 @@ class CommissionCreatedEventData
     /**
      * The type of commission. Can be `click`, `lead`, `sale`, `referral`, or `custom`.
      *
-     * @var \Dub\Models\Components\CommissionCreatedEventType $type
+     * @var \Dub\Models\Components\CommissionCreatedEventType|string $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\CommissionCreatedEventType')]
-    public CommissionCreatedEventType $type;
+    public CommissionCreatedEventType|string $type;
 
     /**
      * The associated event amount in cents. For sale commissions, this is the sale amount.
@@ -55,11 +55,11 @@ class CommissionCreatedEventData
     /**
      * The current status of the commission.
      *
-     * @var \Dub\Models\Components\CommissionCreatedEventStatus $status
+     * @var \Dub\Models\Components\CommissionCreatedEventStatus|string $status
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
     #[\Speakeasy\Serializer\Annotation\Type('\Dub\Models\Components\CommissionCreatedEventStatus')]
-    public CommissionCreatedEventStatus $status;
+    public CommissionCreatedEventStatus|string $status;
 
     /**
      * The event quantity. Used for click and lead commissions; typically `1` for sale and custom commissions.
@@ -146,11 +146,11 @@ class CommissionCreatedEventData
 
     /**
      * @param  string  $id
-     * @param  \Dub\Models\Components\CommissionCreatedEventType  $type
+     * @param  \Dub\Models\Components\CommissionCreatedEventType|string  $type
      * @param  float  $amount
      * @param  float  $earnings
      * @param  string  $currency
-     * @param  \Dub\Models\Components\CommissionCreatedEventStatus  $status
+     * @param  \Dub\Models\Components\CommissionCreatedEventStatus|string  $status
      * @param  float  $quantity
      * @param  string  $createdAt
      * @param  string  $updatedAt
@@ -163,7 +163,7 @@ class CommissionCreatedEventData
      * @param  ?\Dub\Models\Components\CommissionCreatedEventCustomer  $customer
      * @phpstan-pure
      */
-    public function __construct(string $id, CommissionCreatedEventType $type, float $amount, float $earnings, string $currency, CommissionCreatedEventStatus $status, float $quantity, string $createdAt, string $updatedAt, CommissionCreatedEventPartner $partner, ?string $invoiceId = null, ?string $description = null, ?array $metadata = null, ?CommissionCreatedEventLink $link = null, ?string $userId = null, ?CommissionCreatedEventCustomer $customer = null)
+    public function __construct(string $id, CommissionCreatedEventType|string $type, float $amount, float $earnings, string $currency, CommissionCreatedEventStatus|string $status, float $quantity, string $createdAt, string $updatedAt, CommissionCreatedEventPartner $partner, ?string $invoiceId = null, ?string $description = null, ?array $metadata = null, ?CommissionCreatedEventLink $link = null, ?string $userId = null, ?CommissionCreatedEventCustomer $customer = null)
     {
         $this->id = $id;
         $this->type = $type;
