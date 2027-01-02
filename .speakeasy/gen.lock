@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 43187d3e-7c3c-4c11-b5d4-4b2334fb6d96
 management:
-  docChecksum: 6cec82e91fb3ee70581f7ba5c6d414f2
+  docChecksum: addc58e53872b58854bdaee3f054ec5e
   docVersion: 0.0.1
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.17.0
-  configChecksum: 8087b20bdc48dbd820261a76732c6f7a
+  releaseVersion: 0.17.1
+  configChecksum: bda614b5bbbc4d27965d33e6d7e1cac7
   repoURL: https://github.com/dubinc/dub-php.git
   installationURL: https://github.com/dubinc/dub-php.git
   published: true
 persistentEdits:
-  generation_id: 8c5c73d8-0cc9-4ddb-9df0-d931301cba06
-  pristine_commit_hash: 1807ce013aaf2d61150e48d10cea620420fb6dff
-  pristine_tree_hash: d737a0e617f8973e604258641f5b75fe370fd556
+  generation_id: c50bda67-79fb-4221-a2a1-92c07edab3a8
+  pristine_commit_hash: 81e7403227fcbf5aef42b5bdf5bce286a5b0c4d6
+  pristine_tree_hash: 901ba78af7e667baa56c716c5f84d932018ff654
 features:
   php:
     constsAndDefaults: 0.2.2
@@ -1925,12 +1925,12 @@ trackedFiles:
     pristine_git_object: 43ba3e810e3d7829eb9fdfab25f89e2818da86a3
   docs/Models/Operations/TrackSaleResponse.md:
     id: 7b621300705d
-    last_write_checksum: sha1:ba2db54be2af3b4b5fab771ad51037de320fa429
-    pristine_git_object: e799d267c99bc68ecec348a17687d72e671f1de7
+    last_write_checksum: sha1:2f48cafafc5c42759b1ef4aa7f3a0c5e0639984d
+    pristine_git_object: f5f571410d72e2e256b19b6c00fd3ca3f738f032
   docs/Models/Operations/TrackSaleResponseBody.md:
     id: 0e61757001f6
-    last_write_checksum: sha1:33eff0d693248ec44d14bd6efc2a31688a223c8f
-    pristine_git_object: 5d2b08842c6b8e89ba7a9bd29f824b95f69bbd9a
+    last_write_checksum: sha1:d8e76aef9d2d918f4b464f0ffdd10a0dba43bbea
+    pristine_git_object: a59b48d3bb156eab562a7e1e3364e5e5e26fe722
   docs/Models/Operations/TrackSaleSale.md:
     id: 5b2bc9976b7e
     last_write_checksum: sha1:583340dead65d570be437256f2dceaeab7987b31
@@ -4161,12 +4161,12 @@ trackedFiles:
     pristine_git_object: 8103fd75b845eb5ef06a42c1ad50662717318146
   src/Models/Operations/TrackSaleResponse.php:
     id: df8069a4f275
-    last_write_checksum: sha1:05959a0bb3eda2ed79074f6abff180a074dd5b8f
-    pristine_git_object: 57534beedaceccb4e93a1810fcef705031ef125c
+    last_write_checksum: sha1:d29b71e13c8e2a80356e92ac7da4b7c36c61815f
+    pristine_git_object: 9a071e35769f7458aaabc3810b12640cae11736f
   src/Models/Operations/TrackSaleResponseBody.php:
     id: 2eacef124288
-    last_write_checksum: sha1:5540388e98a091bb7c4c31b64908a7eb65aa5bd9
-    pristine_git_object: a1cff724ed76828573c8cfa1150df7589ab181bd
+    last_write_checksum: sha1:178f353f20e3139f861827ef5613a4fe9180d702
+    pristine_git_object: 42693cfc7f06bde436c3aa4605da1fea0fde7786
   src/Models/Operations/TrackSaleSale.php:
     id: a1c489a38cca
     last_write_checksum: sha1:41eba6f2275250e8b6f4e8658fe942d3f0d6aa80
@@ -4389,8 +4389,8 @@ trackedFiles:
     pristine_git_object: 182ad7860ee97e5b2b1ffd1c7a97db8c96e685d4
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:dcb3e387b6f43899516eb7343c1c97284277af59
-    pristine_git_object: 10cf50389e9d1b813939678faf069dd2d3df2dee
+    last_write_checksum: sha1:486bb6da694ba7ab333ba72d448aab3f1d3e9ba2
+    pristine_git_object: 4e84eacf20abf9eb022dfb6f63cc0188b0531631
   src/Tags.php:
     id: 946b9974d4d1
     last_write_checksum: sha1:bba4e570660b11953421921749d0cca7953ae3eb
@@ -6495,13 +6495,6 @@ examples:
           application/json: {"error": {"code": "internal_server_error", "message": "The requested resource was not found.", "doc_url": "https://dub.co/docs/api-reference/errors#internal-server-error"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Php SDK Changes:
-  * `dub->partners->list()`:  `response.[]->defaultPayoutMethod->enum(wire)` **Added** (Breaking ⚠️)
-  * `dub->partners->create()`:  `response.defaultPayoutMethod->enum(wire)` **Added** (Breaking ⚠️)
-  * `dub->program applications->list()`:  `response.[]->partner->defaultPayoutMethod->enum(wire)` **Added** (Breaking ⚠️)
-  * `dub->payouts->list()`:  `response.[]` **Changed** (Breaking ⚠️)
-  * `dub->qr codes->get()`: **Removed** (Breaking ⚠️)
 generatedFiles:
   - .gitattributes
   - USAGE.md
