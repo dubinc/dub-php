@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Dub\Models\Operations;
 
 
-/** TrackSaleResponseBody - A sale was tracked. */
+/** TrackSaleResponseBody - A sale was tracked. `customer` and `sale` can be `null` when an invoice ID or idempotency key is repeated. */
 class TrackSaleResponseBody
 {
     /**

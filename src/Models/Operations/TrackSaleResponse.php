@@ -33,7 +33,7 @@ class TrackSaleResponse
     public \Psr\Http\Message\ResponseInterface $rawResponse;
 
     /**
-     * A sale was tracked.
+     * A sale was tracked. `customer` and `sale` can be `null` when an invoice ID or idempotency key is repeated.
      *
      * @var ?\Dub\Models\Operations\TrackSaleResponseBody $object
      */
